@@ -1,41 +1,16 @@
 ---
-import BaseHead from "../../components/BaseHead.astro";
-import Header from "../../components/Header.astro";
-import Footer from "../../components/Footer.astro";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../../consts";
+import SiteLayout from '../../layouts/SiteLayout.astro';
 ---
 
-<!doctype html>
-<html lang="cs">
-    <head>
-        <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-    </head>
-    <body>
-        <Header />
-
-        <main>
-            <h1>Cestování / cyklistika</h1>
-            <section>
-                <p>
-                    Původně jsem měl v plánu sem dávat mapu kde jsem byl, ale
-                    jsem teďka nějak jsem nějak línej.
-                </p>
-            </section>
-            <section>
-                <p>
-                    Tak sem alespoň dám takovýto výčet na co si zrovna vzpomenu.
-                    Byl jsem:
-                </p>
-            </section>
-            <section>
-                Na kole ve Švýcarsku a Rujáně.
-            </section>
-            <section>
-                Loňi jseb byl na kole tak jako v Jičíně.
-                lol, vlastně nevím, co jsem dělal minulé prázdniny
-            </section>
-        </main>
-        <Footer />
-    </body><script></script>
-    <style></style>
-</html>
+<SiteLayout title="Cycling and travel — František Zápotocký" description="Some places I have explored by bike.">
+	<div class="wrap">
+		<header class="page-hero">
+			<span class="eyebrow">Outside, preferably on two wheels</span>
+			<h1>Cycling & travel</h1>
+			<p class="section-lead">
+				I like exploring new places by bike. So far, that has included Switzerland,
+				Rügen, and a few trips around Czechia.
+			</p>
+		</header>
+	</div>
+</SiteLayout>

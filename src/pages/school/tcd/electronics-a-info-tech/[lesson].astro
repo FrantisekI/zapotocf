@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../../../../layouts/SiteLayout.astro';
+
+export async function getStaticPaths() {
+	const lessons = (await getCollection('school')).sort((a, b) => a.id.localeCompare(b.id));
+	return lessons.map((lesson, index) => ({
+		params: { lesson: lesson.id.split('/').at(-1) },
+		props: { lesson, previous: lessons[index - 1], next: lessons[index + 1] },
+	}));
+}
+
+const { lesson, previous, next } = Astro.props;
+const { Content } = await render(lesson);
+const lessonName = lesson.data.title ?? lesson.id.split('/').at(-1)?.toUpperCase();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<SiteLayout title={`${lessonName} — Electronics and information technology`} description={`Lecture notes ${lessonName} from Trinity College Dublin.`} math>
+	<article class="wrap note-page">
+		<p><a href={`${base}/school/`}>School notes</a> / <a href={`${base}/school/tcd/electronics-a-info-tech/`}>Electronics and information technology</a></p>
+		<h1>{lessonName}</h1>
+		<nav class="note-nav" aria-label="Course lessons">
+			{previous && <a href={`${base}/school/tcd/electronics-a-info-tech/${previous.id.split('/').at(-1)}/`}>← Previous lecture</a>}
+			{next && <a href={`${base}/school/tcd/electronics-a-info-tech/${next.id.split('/').at(-1)}/`}>Next lecture →</a>}
+		</nav>
+		<div class="note-content"><Content /></div>
+	</article>
+</SiteLayout>
+
+<script is:inline defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script is:inline defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.querySelector('.note-content'), { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false });"></script>
+<script is:inline defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/copy-tex.min.js" integrity="sha384-Pe2JWbaShhSRT0SESJ9XLPeAsi4yrNi7r/CiH0Coq7giBjK5a6Ae7XcybE8rNlQP" crossorigin="anonymous"></script>

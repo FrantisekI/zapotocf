@@ -1,91 +1,48 @@
 ---
-import BaseHead from "../../components/BaseHead.astro";
-import Header from "../../components/Header.astro";
-import Footer from "../../components/Footer.astro";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../../consts";
+import SiteLayout from '../../layouts/SiteLayout.astro';
 
-const hobbies = [
-	{
-		title: "Balet",
-		content: "Jou mimochodem, dělám balet, respektive \
-		teď už moc ne, ale podle mě je to celkem parádní.",
-		link: `${import.meta.env.BASE_URL}/konicky/balet`,
-	},
-	{
-		title: "Orientační běh",
-		content: 'Od mala jsem byl veden k orientačnímu běhu, ale vzhledem \
-		k častému ztrácení mě to nějak opustilo, pak jsem jen běhal s \
-		ostatními "orienťáky", ale teď jsem na to poslední dobou nějak \
-		líný.',
-		link: "https://www.vlio.cz/",
-	},
-	{
-		title: "Běh na lyžích",
-		content: "Lyžování provozuji buď samostatně - jako víkendovou zábavu \
-		nebo se zhruba podobnými lidmi, jako orientační běh. \
-		A tady jsem dokonce na tréningy ještě chodit nepřestal.",
-		link: "",
-	},
-	{
-		title: "Cestování / cyklistika",
-		content: "No, když jsou prázdniny, tak asi nemam nic lepšího na práci.",
-		link: `${import.meta.env.BASE_URL}/konicky/cestovani`,
-	},
-	{
-		title: "Programování / matematika",
-		content: "to by sem sice asi mohlo patřit, ale asi to nechám na Kariéře.",
-		link: `${import.meta.env.BASE_URL}/kariera`,
-	},
-	{
-		title: "Videohry",
-		content: "Jakože už jsem párkrát hrál Minecraft, \
-		a nedávno jsem dělal webovou stránku pro klan v ClashOfClans, \
-		tak jsem se o tom chtěl tady zmínit.",
-		link: "https://omcz.deno.dev/",
-	},
-];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<!doctype html>
-<html lang="cs">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
+<SiteLayout
+	title="Interests — František Zápotocký"
+	description="Ballet, orienteering, cross-country skiing, cycling, and games."
+>
+	<div class="wrap">
+		<header class="page-hero">
+			<span class="eyebrow">Away from the keyboard</span>
+			<h1>Things I enjoy</h1>
+			<p class="section-lead">
+				A few interests that keep me moving, making things, or trying to find
+				my way back to the trail.
+			</p>
+		</header>
 
-		<main>
-			<h1>Koníčky</h1>
-
-			{
-				hobbies.map((hobby) =>
-					hobby.link ? (
-						<a href={hobby.link} class="do-not-color">
-							<section>
-								<h3>{hobby.title}</h3>
-								<p>{hobby.content}</p>
-							</section>
-						</a>
-					) : (
-						<section>
-							<h3>{hobby.title}</h3>
-							<p>{hobby.content}</p>
-						</section>
-					),
-				)
-			}
-
-			<!-- <section>
-				<p>
-					Pocházím z Liberce, kde jsem studoval Elektrotechniku na
-					<a href="https://prumyslovkaliberec.cz">"Průmce"</a> a dělal
-					balet (ten tak nějak dělám pořád).
-					<br />
-					Ve volném čase chodím/jezdím na kole/lyžích na výlety a hraji
-					Dračí doupě.
-				</p>
-			</section> -->
-		</main>
-		<Footer />
-	</body><style></style>
-</html>
+		<div class="card-grid">
+			<article class="card">
+				<h2>Ballet</h2>
+				<p>I trained at ZUŠ Liberec and performed in school shows and competitions. I don’t dance often now, but I still miss it.</p>
+				<a href={`${base}/konicky/balet/`}>A little more about ballet →</a>
+			</article>
+			<article class="card card--yellow">
+				<h2>Orienteering</h2>
+				<p>I grew up running orienteering. I enjoy being outdoors, even if finding the right route is still part of the challenge.</p>
+				<a href="https://www.vlio.cz/">Liberec orienteering club</a>
+			</article>
+			<article class="card card--blue">
+				<h2>Cross-country skiing</h2>
+				<p>Winter weekends are a good excuse to get outside and spend a few hours on skis.</p>
+			</article>
+			<article class="card card--yellow">
+				<h2>Cycling & travel</h2>
+				<p>I’ve cycled in Switzerland, Rügen, and around Czechia. I’d like to keep adding to that list.</p>
+				<a href={`${base}/konicky/cestovani/`}>Places I’ve been →</a>
+			</article>
+			<article class="card card--blue">
+				<h2>Games</h2>
+				<p>I play tabletop role-playing games and the occasional video game. I once made a website for a Clash of Clans group.</p>
+				<a href="https://omcz.deno.dev/">The old clan site →</a>
+			</article>
+		</div>
+	</div>
+</SiteLayout>

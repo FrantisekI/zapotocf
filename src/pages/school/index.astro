@@ -1,0 +1,43 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getCollection } from 'astro:content';
+
+const lessons = (await getCollection('school')).sort((a, b) => a.id.localeCompare(b.id));
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<SiteLayout
+	title="School notes — František Zápotocký"
+	description="Course notes and study material from Charles University and Trinity College Dublin."
+>
+	<div class="wrap">
+		<header class="page-hero">
+			<span class="eyebrow">Organized by school and course</span>
+			<h1>School notes</h1>
+			<p class="section-lead">
+				I’m collecting notes and useful study material from my computer science courses.
+				Each course will have its own page so its address can stay the same as the site grows.
+			</p>
+		</header>
+
+		<div class="school-list">
+			<article class="card card--yellow">
+				<span class="card-label">Dublin · 2026–27</span>
+				<h2>Trinity College Dublin</h2>
+				<p>Electronics and information technology notes, organized by lecture.</p>
+				<a href={`${base}/school/tcd/electronics-a-info-tech/`}>Browse the course notes →</a>
+			</article>
+			<article class="card card--blue">
+				<span class="card-label">Prague · 2024–present</span>
+				<h2>Charles University</h2>
+				<p>Notes from my computer science degree at the Faculty of Mathematics and Physics.</p>
+			</article>
+		</div>
+
+		{lessons.length > 0 && <section class="course-list" aria-labelledby="tcd-course">
+			<h2 id="tcd-course">Electronics and information technology</h2>
+			<p>Trinity College Dublin · 2026</p>
+			<ol>{lessons.map((lesson) => <li><a href={`${base}/school/tcd/electronics-a-info-tech/${lesson.id.split('/').at(-1)}/`}>{lesson.data.title ?? lesson.id.split('/').at(-1)?.toUpperCase()}</a></li>)}</ol>
+		</section>}
+	</div>
+</SiteLayout>

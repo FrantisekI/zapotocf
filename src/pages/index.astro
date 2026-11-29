@@ -1,46 +1,163 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<!doctype html>
-<html lang="cs">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		
-		<main>
-			<div class="section-with-picture-right">
-				<section class="text">
-					<h2>Zdravím,</h2>
-					<p>
-						Jsem František a jsem studentem informatiky na <a href="https://www.mff.cuni.cz/">MFF UK</a>.
-                                                Je mi {new Date().getFullYear() - 2005} let.
-						<br>
-						Především mě baví matematika, programování a nějaký ten sport.
-					</p>
-				</section>
-				<div class="picture">
-					<img src={import.meta.env.BASE_URL + '/ja.jpg'} alt="Hero image" />
+<SiteLayout
+	title="František Zápotocký — computer science student"
+	description="I study computer science, build software, and like understanding how things work under the hood."
+>
+	<div class="wrap">
+		<section class="hero" aria-labelledby="hero-title">
+			<div class="hero-copy">
+				<span class="eyebrow">Computer science · Prague & Dublin</span>
+				<h1 id="hero-title">Hi, I’m František. <span>I like figuring things out.</span></h1>
+				<p>
+					I study computer science at Charles University and build software—from
+					tools that explore C programs to small systems made to understand how
+					the pieces fit together.
+				</p>
+				<div class="actions">
+					<a class="button button--pink" href="#projects">See what I’m working on</a>
+					<a class="button" href="mailto:zapotocky.frantisek1@gmail.com">Say hello</a>
 				</div>
 			</div>
-			<section>
-				<p>
-					Pocházím z Liberce, kde jsem studoval Elektrotechniku na
-					"<a href="https://prumyslovkaliberec.cz">Průmce</a>".
-					<br>
-                                        Bavi me primarne low-level programovani a matika.
-					<br>
-					Ve volném čase chodím/jezdím na kole/lyžích na výlety a hraji Dračí doupě.
-				</p>
-			</section>
-				
-			
-		</main>
-		<Footer />
-	</body>
-</html>
+			<div class="portrait-wrap">
+				<img class="portrait" src={`${base}/ja.jpg`} alt="František Zápotocký" />
+				<span class="portrait-tag">Exchange · Dublin 2026–27 ✳</span>
+				<svg class="duck" viewBox="0 0 130 115" aria-hidden="true">
+					<ellipse cx="63" cy="83" rx="43" ry="25" fill="var(--color-duck)" />
+					<circle cx="57" cy="43" r="30" fill="var(--color-duck)" />
+					<ellipse cx="25" cy="51" rx="15" ry="8" fill="var(--color-duck-bill)" />
+					<circle cx="51" cy="43" r="4" fill="var(--color-ink)" />
+					<circle cx="52.5" cy="41.5" r="1.2" fill="var(--color-surface)" />
+					<ellipse cx="42" cy="55" rx="6" ry="4" fill="var(--color-accent)" opacity=".55" />
+				</svg>
+			</div>
+		</section>
+
+		<section class="section" id="projects" aria-labelledby="projects-title">
+			<div class="section-heading">
+				<div>
+					<span class="eyebrow">Things I’ve made</span>
+					<h2 id="projects-title">Projects</h2>
+				</div>
+				<p>A few experiments in programming languages, software testing, and building useful tools.</p>
+			</div>
+			<div class="card-grid">
+				<article class="card">
+					<h3>Symbolic testing for C</h3>
+					<p>
+						An in-progress project using KLEE and LLVM to generate test cases
+						for C programs through symbolic execution.
+					</p>
+					<span class="card-label">C · LLVM · KLEE</span>
+				</article>
+				<article class="card card--yellow">
+					<h3>A small SQL engine</h3>
+					<p>
+						A C++ project for parsing SQL syntax and exploring how a database
+						engine can be put together.
+					</p>
+					<span class="card-label">C++ · parsing</span>
+				</article>
+				<article class="card card--blue">
+					<h3>A C# web framework</h3>
+					<p>
+						A simple framework for writing web applications, built to learn
+						what happens between a request and a full HTML response.
+					</p>
+					<span class="card-label">C# · web</span>
+				</article>
+			</div>
+		</section>
+
+		<section class="section" id="about" aria-labelledby="about-title">
+			<div class="section-heading">
+				<div>
+					<span class="eyebrow">A little about me</span>
+					<h2 id="about-title">The short version</h2>
+				</div>
+			</div>
+			<div class="about-grid">
+				<div class="about-copy">
+					<p>
+						I’m from Liberec, Czechia. Before studying computer science, I
+						studied electrical engineering and communication technology. I’m
+						now doing a bachelor’s degree at Charles University’s Faculty of
+						Mathematics and Physics, with an exchange semester at Trinity College
+						Dublin in autumn 2026.
+					</p>
+					<p>
+						I’ve worked on automated software tests for satellite systems and
+						as a sound engineer. Both jobs made me enjoy solving practical
+						problems as much as the theory behind them.
+					</p>
+					<div class="chips" aria-label="Tools and languages">
+						<span>C</span><span>C++</span><span>C#</span><span>Python</span>
+						<span>SQL</span><span>Haskell</span><span>Linux</span><span>Git</span>
+					</div>
+					<p><a href={`${base}/kariera/`}>Education, experience, and awards →</a></p>
+				</div>
+				<aside class="about-note">
+					<h3>Outside the editor</h3>
+					<p>
+						I enjoy ballet, orienteering, cross-country skiing, and tabletop
+						role-playing games. I also like math problems that take longer
+						than expected.
+					</p>
+					<a href={`${base}/konicky/`}>A bit more about my interests →</a>
+				</aside>
+			</div>
+		</section>
+
+		<section class="section" aria-labelledby="school-title">
+			<div class="school-callout">
+				<div>
+					<span class="eyebrow">Study notes</span>
+					<h2 id="school-title">Useful things from class</h2>
+					<p>
+						I’m collecting course notes by university and course, with stable
+						pages for the material I want to keep and share.
+					</p>
+				</div>
+				<a class="button" href={`${base}/school/`}>Visit school notes</a>
+			</div>
+		</section>
+
+		<section class="section" id="contact" aria-labelledby="contact-title">
+			<div class="contact-card">
+				<span class="eyebrow">Get in touch</span>
+				<h2 id="contact-title">Have a question or an idea?</h2>
+				<p class="section-lead">I’m always happy to talk about software, school, or sound systems.</p>
+				<div class="actions">
+					<a class="button button--pink" href="mailto:zapotocky.frantisek1@gmail.com">Email me</a>
+					<a class="button" href="https://github.com/FrantisekI">Find me on GitHub</a>
+				</div>
+				<nav class="contact-profiles" aria-label="Other profiles">
+					<a href="https://www.linkedin.com/in/franti%C5%A1ek-z%C3%A1potock%C3%BD-4094102b7/">
+						<img src={`${base}/profile-icons/linkedin.svg`} alt="" />
+						<span>LinkedIn</span>
+					</a>
+					<a href="https://www.duolingo.com/profile/Frantiek37">
+						<img class="icon-monochrome" src={`${base}/profile-icons/duolingo.svg`} alt="" />
+						<span>Duolingo</span>
+					</a>
+					<a href="https://www.strava.com/athletes/121015543">
+						<img src={`${base}/profile-icons/strava.svg`} alt="" />
+						<span>Strava</span>
+					</a>
+					<a href="https://www.instagram.com/frantisekzapotocky/">
+						<img src={`${base}/profile-icons/instagram.svg`} alt="" />
+						<span>Instagram</span>
+					</a>
+					<a href="https://discord.com/users/778547986967560222">
+						<img src={`${base}/profile-icons/discord.svg`} alt="" />
+						<span>Discord</span>
+					</a>
+				</nav>
+			</div>
+		</section>
+	</div>
+</SiteLayout>

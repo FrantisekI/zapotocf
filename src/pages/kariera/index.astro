@@ -1,88 +1,82 @@
 ---
-import BaseHead from "../../components/BaseHead.astro";
-import Header from "../../components/Header.astro";
-import Footer from "../../components/Footer.astro";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../../consts";
-
-const elements = [
-	{
-		title: "Škola",
-		content: "Pocházím z Liberce, tak jsem zde slaboproudou elektrotechniku \
-		studoval SPŠSE (maturita v r. 2024). Nyní jsem na vysokou školu přešel na MFF UK \
-		ale zvolil jsem si radši informatiku.",
-		link: "",
-	},
-	{
-		title: "Praxe",
-		content: "Při výběru brigády se většinou spíše zaměřuji na to, aby to \
-		bylo nějak technické, díky studiu na průmyslové škole a ne gymnáziu \
-		to je výrazně jednodušší, byl jsem v: <br>\
-		Cetinu - měsíc o prázdninách, <br>\
-		Benteleru - taky o prázdninách, ale byl to spíš silnoproudé, <br>\
-		HiFi Klubu Liberec - tam jsem asi od 2. ročníku SŠ a pouštím muziku na \
-		FC Slovan Liberec",
-		link: "",
-	},
-	{
-		title: "Ocenění",
-		content: "Za svojí dobu studování jsem jich vlastně pozbíral celkem \
-		hodně. Jmenovitě: <br>\
-		10. místo na celostátní matematické olympiádě, <br>\
-		účastník STAR program - mezinárodní matematické soutěže \
-		pro rozvojové země, <br>\
-		byl jsem na Logické olympiádě, soutěži od Jablotonu (3.), obdržel jsem \
-		stypendium od Magna International",
-		link: "",
-	},
-];
+import SiteLayout from '../../layouts/SiteLayout.astro';
 ---
 
-<!doctype html>
-<html lang="cs">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-
-		<main>
-			<h1>Kariéra</h1>
-			<p>
-				Můžete se na mě obrátit s programováním, slaboproudou
-				elektrotechnikou vlastně mě celkem i baví nějaká fyzická práce.
-				<br />
-				Myslím mi celkem jde matematika - dělal jsem matematickou olympiádu,
-				ale radši jsem šel studovat informatiku, abych mohl dělat i něco
-				užitečného.
+<SiteLayout
+	title="Career and education — František Zápotocký"
+	description="Education, technical experience, and a few milestones from František Zápotocký’s CV."
+>
+	<div class="wrap">
+		<header class="page-hero">
+			<span class="eyebrow">Education & experience</span>
+			<h1>What I’ve worked on</h1>
+			<p class="section-lead">
+				I like technical work that connects theory with real systems—from
+				electronics and telecommunications to software testing.
 			</p>
+		</header>
 
-			{elements.map((element) => (
-				element.link ? (
-					<a href={import.meta.env.BASE_URL + element.link} class="do-not-color">
-						<section>
-							<h3>{element.title}</h3>
-							<p set:html={element.content} />
-						</section>
-					</a>
-				) : (
-					<section>
-						<h3>{element.title}</h3>
-						<p set:html={element.content} />
-					</section>
-				)
-			))}
+		<section class="section" aria-labelledby="education-title">
+			<h2 id="education-title">Education</h2>
+			<div class="timeline">
+				<article class="timeline-item">
+					<div class="timeline-date">2024–present</div>
+					<div>
+						<h3>Charles University · Faculty of Mathematics and Physics</h3>
+						<p>Bachelor’s degree in Computer Science, Prague.</p>
+					</div>
+				</article>
+				<article class="timeline-item">
+					<div class="timeline-date">Sep 2026–Jan 2027</div>
+					<div>
+						<h3>Trinity College Dublin</h3>
+						<p>Exchange semester in Dublin.</p>
+					</div>
+				</article>
+				<article class="timeline-item">
+					<div class="timeline-date">2020–2024</div>
+					<div>
+						<h3>SPŠ a VOŠ Liberec</h3>
+						<p>Low-current electrical engineering, communication technology, and industrial automation.</p>
+					</div>
+				</article>
+			</div>
+		</section>
 
-			<!-- <section>
-				<p>
-					Pocházím z Liberce, kde jsem studoval Elektrotechniku na
-					<a href="https://prumyslovkaliberec.cz">"Průmce"</a> a dělal
-					balet (ten tak nějak dělám pořád).
-					<br />
-					Ve volném čase chodím/jezdím na kole/lyžích na výlety a hraji
-					Dračí doupě.
-				</p>
-			</section> -->
-		</main>
-		<Footer />
-	</body><style></style>
-</html>
+		<section class="section" aria-labelledby="work-title">
+			<h2 id="work-title">Experience</h2>
+			<div class="timeline">
+				<article class="timeline-item">
+					<div class="timeline-date">Sep 2025–Sep 2026</div>
+					<div>
+						<h3>Satellite Software Test Engineer · ESC Aerospace</h3>
+						<p>Wrote automated Python tests for satellite software while studying computer science.</p>
+					</div>
+				</article>
+				<article class="timeline-item">
+					<div class="timeline-date">Jan 2021–Apr 2026</div>
+					<div>
+						<h3>Sound Engineer · HIFI Club Liberec</h3>
+						<p>Ran sound at venues including national league football matches and helped maintain the club’s audio equipment.</p>
+					</div>
+				</article>
+				<article class="timeline-item">
+					<div class="timeline-date">Summer 2023</div>
+					<div>
+						<h3>Telecommunications Technician Intern · CETIN</h3>
+						<p>Worked on installation and repair of copper and fibre-optic telecommunications infrastructure.</p>
+					</div>
+				</article>
+			</div>
+		</section>
+
+		<section class="section" aria-labelledby="awards-title">
+			<h2 id="awards-title">A few milestones</h2>
+			<div class="card-grid">
+				<article class="card"><h3>10th place</h3><p><a href="https://www.matematickaolympiada.cz/media/3638453/73_a_u_cz.pdf">Czech Mathematical Olympiad, national round (2024).</a></p></article>
+				<article class="card card--yellow"><h3>3rd place</h3><p><a href="https://www.prumyslovkaliberec.cz/aktuality/jablotron-cup-2024">Jablotron Cup technology competition (2023).</a></p></article>
+				<article class="card card--blue"><h3>STAR competition</h3><p>Successful participant in the international mathematics competition (2023).</p></article>
+			</div>
+		</section>
+	</div>
+</SiteLayout>

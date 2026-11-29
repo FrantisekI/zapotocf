@@ -1,45 +1,29 @@
-// @ts-check
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
-// import netlify from '@astrojs/netlify';
+const site = process.env.PUBLIC_SITE_URL ??
+	(process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://www.ms.mff.cuni.cz');
+const base = (process.env.PUBLIC_BASE_PATH ?? (process.env.VERCEL ? '' : '/~zapotocf')).replace(/\/$/, '');
 
-// https://astro.build/config
+function schoolImagePaths() {
+	return (tree, file) => {
+		if (!file.path?.includes('/src/content/school/tcd/electronics-a-info-tech/')) return;
+		const visit = (node) => {
+			if (node.type === 'image' && node.url.startsWith('../image')) {
+				node.url = `${base}/school/tcd/electronics-a-info-tech/${node.url.slice(3)}`;
+			}
+			for (const child of node.children ?? []) visit(child);
+		};
+		visit(tree);
+	};
+}
 
 export default defineConfig({
-  site: 'https://www.ms.mff.cuni.cz',
-  base: '/~zapotocf',
-  integrations: [mdx(), sitemap()],
-  output: 'static',
-  build: {
-    assets: 'assets'
-  },
-  // trailingSlash: 'always' // This helps with consistent path handling
+	site,
+	base,
+	markdown: { remarkPlugins: [schoolImagePaths] },
+	integrations: [mdx(), sitemap()],
+	output: 'static',
+	build: { assets: 'assets' },
 });
-/*export default defineConfig({
-  site: 'https://www.ms.mff.cuni.cz/~zapotocf/',
-  integrations: [mdx(), sitemap()],
-  // adapter: netlify(),
-
-  server: {
-    host: '0.0.0.0',
-    port: 3003
-  },
-  base: '/',
-});*/
-
-// import { defineConfig } from 'astro/config';
-
-// export default defineConfig({
-//   output: 'static' // This is actually the default
-// });
-
-
-// import { defineConfig } from 'astro/config';
-// import deno from '@deno/astro-adapter';
-
-// export default defineConfig({
-//   output: 'server',
-//   adapter: deno(),
-// });

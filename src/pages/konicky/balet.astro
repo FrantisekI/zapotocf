@@ -1,78 +1,26 @@
 ---
-import BaseHead from "../../components/BaseHead.astro";
-import Header from "../../components/Header.astro";
-import Footer from "../../components/Footer.astro";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../../consts";
-import { YouTube } from 'astro-embed';
-
-const hobbies = [
-    {
-        title: "Balet",
-        content: "Jsem baletista a mě baví balet. Balet je mě baví, jen bavím.", // ai generated
-        link: "",
-    }]
+import SiteLayout from '../../layouts/SiteLayout.astro';
 ---
 
-<!doctype html>
-<html lang="cs">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
+<SiteLayout title="Ballet — František Zápotocký" description="A few words about ballet, an old hobby I still miss.">
+	<div class="wrap">
+		<header class="page-hero">
+			<span class="eyebrow">An old hobby I still miss</span>
+			<h1>Ballet</h1>
+			<p class="section-lead">
+				I studied ballet at <a href="https://www.zusliberec.cz/">ZUŠ Liberec</a> and performed in school shows and competitions.
+				I don’t dance often now, but I still enjoy looking back at a few performances.
+			</p>
+		</header>
 
-		<main>
-			<h1>Balet</h1>
-			<section>
-				<p>
-					Do minulého školního roku jsem dělal balet v <a href="https://www.zusliberec.cz/">ZUŠ Liberec</a>.
-					Ne úplně často chodím stále, vlastně mi to celkem chybí.
-				</p>
-				<p>
-					Několikrát jsem se "spolužáky" byl na nějakých baletních
-					soutěžích a předtančeních na plesech.
-				</p>
-				<p>
-					Uvědomuji si však, že mi to zase tak úplně nejde, ostatně proto
-					jsem šel studovat informatiku a ne konzervatoř.
-				</p>
-			</section>
-			<section>
-				<p>
-					Dal jsem sem i nějaká videa, na která se můžete podívat, 
-					jak mi to jde.
-				</p>
-				<p><i>
-					Snad se ostatní nebudou zlobit, že jsem sem dal jejich videa, 
-					ale souhlasili s GDPR, tak to je asi v pořádku.
-				</p></i>
-			</section>
-			<section>
-				<!-- <video controls>
-					<source src="https://youtu.be/FrWQsRKKDT4">
-					Sorry, your browser doesn't support embedded videos.
-				</video> -->
-				<YouTube id="https://youtu.be/FrWQsRKKDT4" />
-				Choreografie "Poslední začátek" - doufám.
-				<br>
-				<!-- <video controls>
-					<source src="https://youtu.be/zQoLZZb5jKE">
-					Sorry, your browser doesn't support embedded videos.
-				</video> -->
-				<YouTube id="https://youtu.be/zQoLZZb5jKE" />
-				Klasická choreografie "Španělský tanec". 
-				<br>
-				<!-- <video controls>
-					<source src="https://youtu.be/QJUYKPjcSZA">
-					Sorry, your browser doesn't support embedded videos.
-				</video> -->
-				<YouTube id="https://youtu.be/QJUYKPjcSZA" />
-				Moderní "Na lovu".
-			</section>
-		</main>
-		<Footer />
-	</body>
-	<script>
-	</script>
-	<style></style>
-</html>
+		<section class="section prose" aria-label="Ballet performances">
+			<h2>Performances</h2>
+			<ul>
+				<li><a href="https://youtu.be/FrWQsRKKDT4">“The Last Beginning” (original title: “Poslední začátek”)</a></li>
+				<li><a href="https://youtu.be/zQoLZZb5jKE">“Spanish Dance”</a></li>
+				<li><a href="https://youtu.be/QJUYKPjcSZA">“On the Hunt” (original title: “Na lovu”)</a></li>
+			</ul>
+			<p>These links open the videos on YouTube.</p>
+		</section>
+	</div>
+</SiteLayout>

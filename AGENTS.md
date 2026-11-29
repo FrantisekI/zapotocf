@@ -7,9 +7,8 @@ changes.
 
 ## Keep these behaviors
 
-- Keep public note URLs stable. Current lecture pages use
-  `/school/tcd/electronics-a-info-tech/lNN/`; the TCD course index is at
-  `/tcd/` and its subject page is at `/tcd/electronics-a-info-tech/`.
+- Keep public note URLs stable. TCD pages live under `/school/tcd/`, with
+  lecture pages at `/school/tcd/electronics-a-info-tech/lNN/`.
 - Use English route names for portfolio pages, including `/career/` and
   `/hobbies/`.
 - Keep lecture Markdown downloads at `.../lNN.md`, ZIP downloads at

@@ -26,8 +26,8 @@ Build the static site with `npm run build`; preview the result with
 | `/school/mff/` | Charles University courses and materials |
 | `/school/mff/advanced-cpp/` | Course notes and downloads |
 | `/school/mff/automata-and-grammars/` | Anki deck and text export |
-| `/tcd/` | Trinity College Dublin subjects |
-| `/tcd/electronics-a-info-tech/` | Electronics course and downloads |
+| `/school/tcd/` | Trinity College Dublin subjects |
+| `/school/tcd/electronics-a-info-tech/` | Electronics course and downloads |
 | `/school/tcd/electronics-a-info-tech/lNN/` | Individual TCD lecture notes |
 | `/blog/` | Blog posts |
 

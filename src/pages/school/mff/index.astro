@@ -16,7 +16,7 @@ const mffCourses = courses.filter((course) => course.school === 'mff');
 		</header>
 		<section class="school-list" aria-label="Courses">
 			{mffCourses.map((course, index) => (
-				<article class={`card ${index % 2 ? 'card--blue' : 'card--yellow'}`}>
+				<article class={`card ${['card--blue', 'card--pink', 'card--yellow'][index % 3]}`}>
 					<span class="card-label">{course.language} materials</span>
 					<h2>{course.title}</h2>
 					<p>{course.description}</p>

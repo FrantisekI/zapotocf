@@ -1,18 +1,22 @@
-const courseImages = new URL(
-	`${import.meta.env.BASE_URL.replace(/\/$/, '')}/school/tcd/electronics-a-info-tech/`,
-	import.meta.env.SITE,
-).toString();
+const courseImages = 'https://zapotocf.vercel.app/school/tcd/electronics-a-info-tech/';
+const imageReference = () => /(\]\()(?:\.\.\/|https?:\/\/[^\s)]*\/)(image[\w.-]+\.(?:png|jpe?g|gif|webp|svg))(\))/gi;
 
 export function markdownForDownload(markdown: string) {
-	return markdown.replaceAll('../image', `${courseImages}image`);
+	return markdown.replace(
+		imageReference(),
+		(_match, opening, image, closing) => `${opening}${courseImages}${image}${closing}`,
+	);
 }
 
 export function imagesIn(markdown: string) {
-	return [...new Set([...markdown.matchAll(/\.\.\/(image[\w.-]+\.(?:png|jpe?g|gif|webp|svg))/gi)].map((match) => match[1]))];
+	return [...new Set([...markdown.matchAll(imageReference())].map((match) => match[2]))];
 }
 
 export function markdownForZip(markdown: string) {
-	return markdown.replaceAll('../image', 'images/image');
+	return markdown.replace(
+		imageReference(),
+		(_match, opening, image, closing) => `${opening}images/${image}${closing}`,
+	);
 }
 
 const crcTable = Array.from({ length: 256 }, (_, value) => {

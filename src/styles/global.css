@@ -364,6 +364,12 @@ main {
 	font-size: 1.4rem;
 }
 
+.project-access-note {
+	color: var(--color-muted);
+	font-size: 0.45em;
+	font-weight: 500;
+}
+
 .card-label {
 	display: inline-block;
 	margin-top: 12px;

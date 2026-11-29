@@ -1,0 +1,52 @@
+[
+	{
+		"school": "tcd",
+		"slug": "electronics-a-info-tech",
+		"title": "Electronics and information technology",
+		"description": "Trinity College Dublin lecture notes.",
+		"language": "English",
+		"kind": "notes"
+	},
+	{
+		"school": "mff",
+		"slug": "nonprocedural-programming",
+		"title": "Non-procedural Programming",
+		"description": "Czech lecture notes on Prolog and Haskell.",
+		"language": "Czech",
+		"kind": "notes"
+	},
+	{
+		"school": "mff",
+		"slug": "advanced-cpp",
+		"title": "Advanced C++",
+		"description": "Czech lecture notes on advanced C++ programming.",
+		"language": "Czech",
+		"kind": "notes"
+	},
+	{
+		"school": "mff",
+		"slug": "programming-in-csharp",
+		"title": "Programming in C#",
+		"description": "Czech programming lecture notes.",
+		"language": "Czech",
+		"kind": "notes"
+	},
+	{
+		"school": "mff",
+		"slug": "high-performance-software-development",
+		"title": "High-performance Software Development",
+		"description": "Czech lecture notes on vectorization and high-performance software.",
+		"language": "Czech",
+		"kind": "notes"
+	},
+	{
+		"school": "mff",
+		"slug": "automata-and-grammars",
+		"title": "Automata and Grammars",
+		"description": "Czech Anki study cards for automata and formal grammars.",
+		"language": "Czech",
+		"kind": "anki",
+		"deckFile": "Autogramy26.apkg",
+		"exportFile": "Autogramy26.txt"
+	}
+]

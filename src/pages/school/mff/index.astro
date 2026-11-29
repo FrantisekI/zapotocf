@@ -1,0 +1,28 @@
+---
+import courses from '../../../data/school-courses.json';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const mffCourses = courses.filter((course) => course.school === 'mff');
+---
+
+<SiteLayout title="Charles University — study notes" description="Course notes and study resources from the Faculty of Mathematics and Physics, Charles University.">
+	<div class="wrap">
+		<header class="page-hero">
+			<p><a href={`${base}/school/`}>School notes</a></p>
+			<span class="eyebrow">Study notes · Prague</span>
+			<h1>Charles University</h1>
+			<p class="section-lead">Notes and study materials from the Faculty of Mathematics and Physics.</p>
+		</header>
+		<section class="school-list" aria-label="Courses">
+			{mffCourses.map((course, index) => (
+				<article class={`card ${index % 2 ? 'card--blue' : 'card--yellow'}`}>
+					<span class="card-label">{course.language} materials</span>
+					<h2>{course.title}</h2>
+					<p>{course.description}</p>
+					<a href={`${base}/school/mff/${course.slug}/`}>Open course →</a>
+				</article>
+			))}
+		</section>
+	</div>
+</SiteLayout>

@@ -1,0 +1,55 @@
+---
+import { getCollection, render } from 'astro:content';
+import courses from '../../../../data/school-courses.json';
+import SiteLayout from '../../../../layouts/SiteLayout.astro';
+
+export async function getStaticPaths() {
+	const notesCourses = courses.filter((course) => course.school === 'mff' && course.kind === 'notes');
+	const lessons = (await getCollection('school')).filter((lesson) => lesson.id.startsWith('mff/'));
+	return lessons.map((lesson) => {
+		const [, courseSlug] = lesson.id.split('/');
+		const courseLessons = lessons
+			.filter((entry) => entry.id.startsWith(`mff/${courseSlug}/`))
+			.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+		const index = courseLessons.findIndex((entry) => entry.id === lesson.id);
+		return {
+			params: { course: courseSlug, lesson: lesson.id.split('/').at(-1) },
+			props: {
+				course: notesCourses.find((course) => course.slug === courseSlug),
+				lesson,
+				previous: courseLessons[index - 1],
+				next: courseLessons[index + 1],
+			},
+		};
+	});
+}
+
+const { course, lesson, previous, next } = Astro.props;
+const { Content } = await render(lesson);
+const coursePath = `mff/${course.slug}`;
+const lessonSlug = lesson.id.split('/').at(-1);
+const lessonTitle = lesson.data.title ?? `Lecture ${Number(lessonSlug.match(/^l(\d+)/i)?.[1])}`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<SiteLayout title={`${lessonTitle} — ${course.title}`} description={`${course.language} lecture notes for ${course.title}.`} math>
+	<article class="wrap note-page">
+		<p><a href={`${base}/school/`}>School notes</a> / <a href={`${base}/school/mff/`}>Charles University</a> / <a href={`${base}/school/${coursePath}/`}>{course.title}</a></p>
+		<span class="eyebrow">{course.language} notes</span>
+		<h1>{lessonTitle}</h1>
+		<p><a href={`${base}/school/${coursePath}/${lessonSlug}.md`} download>Download Markdown</a> · <a href={`${base}/school/${coursePath}/${lessonSlug}.pdf`} download>Download PDF</a></p>
+		<nav class="note-nav" aria-label="Course lectures">
+			{previous && <a href={`${base}/school/${coursePath}/${previous.id.split('/').at(-1)}/`}>← Previous lecture</a>}
+			{next && <a href={`${base}/school/${coursePath}/${next.id.split('/').at(-1)}/`}>Next lecture →</a>}
+		</nav>
+		<div class="note-content"><Content /></div>
+		<nav class="note-nav note-nav--bottom" aria-label="Course lectures">
+			{previous && <a href={`${base}/school/${coursePath}/${previous.id.split('/').at(-1)}/`}>← Previous lecture</a>}
+			{next && <a href={`${base}/school/${coursePath}/${next.id.split('/').at(-1)}/`}>Next lecture →</a>}
+		</nav>
+	</article>
+</SiteLayout>
+
+<script is:inline defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+<script is:inline defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" onload="renderMathInElement(document.querySelector('.note-content'), { delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}], throwOnError: false });"></script>
+<script is:inline defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/copy-tex.min.js" integrity="sha384-Pe2JWbaShhSRT0SESJ9XLPeAsi4yrNi7r/CiH0Coq7giBjK5a6Ae7XcybE8rNlQP" crossorigin="anonymous"></script>

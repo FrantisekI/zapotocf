@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build the published TCD lecture PDFs from their Markdown sources."""
+"""Build PDFs for every Markdown course in the school-course manifest."""
+import json
 import re
 import shutil
 import subprocess
@@ -7,20 +8,26 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-NOTES = ROOT / 'src/content/school/tcd/electronics-a-info-tech'
-IMAGES = ROOT / 'public/school/tcd/electronics-a-info-tech'
-OUTPUT = IMAGES
-IMAGE_REFERENCE = re.compile(r'\]\(\.\./(image[\w.-]*\.(?:png|jpe?g|gif|webp|svg))\)', re.IGNORECASE)
-LECTURES = sorted(NOTES.glob('l[0-9][0-9].md'))
+COURSES = json.loads((ROOT / 'src/data/school-courses.json').read_text())
+IMAGE_REFERENCE = re.compile(r'\]\((?:\.\.?/)?(image[\w.-]*\.(?:png|jpe?g|gif|webp|svg))\)', re.IGNORECASE)
 
 
-def stage_markdown(markdown: str, directory: Path) -> Path:
+def natural_key(path: Path):
+	return tuple((0, int(part)) if part.isdigit() else (1, part.lower()) for part in re.split(r'(\d+)', path.stem))
+
+
+def lecture_title(path: Path) -> str:
+	number = re.match(r'l(\d+)', path.stem, re.IGNORECASE)
+	return f'Lecture {int(number[1])}' if number else path.stem.upper()
+
+
+def stage_markdown(markdown: str, directory: Path, image_source: Path) -> Path:
 	"""Stage Markdown and local image copies so Pandoc can resolve them."""
 	images = sorted(set(IMAGE_REFERENCE.findall(markdown)))
 	image_directory = directory / 'images'
 	image_directory.mkdir(exist_ok=True)
 	for image in images:
-		shutil.copy2(IMAGES / image, image_directory / image)
+		shutil.copy2(image_source / image, image_directory / image)
 
 	markdown = IMAGE_REFERENCE.sub(r'](images/\1)', markdown)
 	path = directory / 'notes.md'
@@ -30,47 +37,52 @@ def stage_markdown(markdown: str, directory: Path) -> Path:
 
 def render_pdf(markdown_path: Path, output_path: Path, title: str, *, combined=False):
 	command = [
-		'pandoc', str(markdown_path), '--standalone', '--pdf-engine=xelatex',
+		'pandoc', str(markdown_path), '--from=markdown-yaml_metadata_block',
+		'--standalone', '--pdf-engine=xelatex',
 		'--metadata', f'title={title}', '-V', 'geometry:margin=22mm',
-		'-V', 'colorlinks=true',
-		'-o', str(output_path),
+		'-V', 'colorlinks=true', '-o', str(output_path),
 	]
 	if combined:
 		command.insert(2, '--shift-heading-level-by=1')
 	subprocess.run(command, check=True, cwd=markdown_path.parent)
 
 
-def main():
-	if not LECTURES:
-		raise SystemExit(f'No lecture Markdown files found in {NOTES}')
-	for tool in ('pandoc', 'xelatex'):
-		if not shutil.which(tool):
-			raise SystemExit(f'{tool} is required to build school PDFs')
+def build_course(course):
+	course_path = f"{course['school']}/{course['slug']}"
+	notes_directory = ROOT / 'src/content/school' / course_path
+	image_directory = ROOT / 'public/school' / course_path
+	output_directory = image_directory
+	lectures = sorted(notes_directory.glob('l[0-9]*.md'), key=natural_key)
+	if not lectures:
+		raise SystemExit(f'No lecture Markdown files found in {notes_directory}')
+	output_directory.mkdir(parents=True, exist_ok=True)
+	combined_parts = [f"# {course['title']}"]
 
-	OUTPUT.mkdir(parents=True, exist_ok=True)
-	combined_parts = ['# Electronics and information technology']
 	with tempfile.TemporaryDirectory(prefix='school-pdfs-') as temporary:
 		root = Path(temporary)
-		for lecture in LECTURES:
+		for lecture in lectures:
 			slug = lecture.stem
 			markdown = lecture.read_text()
 			lecture_directory = root / slug
 			lecture_directory.mkdir()
-			path = stage_markdown(markdown, lecture_directory)
-			render_pdf(path, OUTPUT / f'{slug}.pdf', slug.upper())
-			combined_parts.append(f'\\newpage\n\n# {slug.upper()}\n\n{markdown}')
+			path = stage_markdown(markdown, lecture_directory, image_directory)
+			render_pdf(path, output_directory / f'{slug}.pdf', lecture_title(lecture))
+			combined_parts.append(f'\\newpage\n\n# {lecture_title(lecture)}\n\n{markdown}')
 
 		course_directory = root / 'course'
 		course_directory.mkdir()
-		course_path = stage_markdown('\n\n'.join(combined_parts), course_directory)
-		render_pdf(
-			course_path,
-			OUTPUT / 'notes.pdf',
-			'Electronics and information technology',
-			combined=True,
-		)
+		course_markdown = stage_markdown('\n\n'.join(combined_parts), course_directory, image_directory)
+		render_pdf(course_markdown, output_directory / 'notes.pdf', course['title'], combined=True)
+	print(f"Generated {len(lectures)} lecture PDFs and one course PDF for {course['title']}.")
 
-	print(f'Generated {len(LECTURES)} lecture PDFs and one course PDF in {OUTPUT}')
+
+def main():
+	for tool in ('pandoc', 'xelatex'):
+		if not shutil.which(tool):
+			raise SystemExit(f'{tool} is required to build school PDFs')
+	for course in COURSES:
+		if course['kind'] == 'notes':
+			build_course(course)
 
 
 if __name__ == '__main__':

@@ -8,10 +8,12 @@ const base = (process.env.PUBLIC_BASE_PATH ?? (process.env.VERCEL ? '' : '/~zapo
 
 function schoolImagePaths() {
 	return (tree, file) => {
-		if (!file.path?.includes('/src/content/school/tcd/electronics-a-info-tech/')) return;
+		const coursePath = file.path?.match(/\/src\/content\/school\/(.+)\/[^/]+$/)?.[1];
+		if (!coursePath) return;
 		const visit = (node) => {
-			if (node.type === 'image' && node.url.startsWith('../image')) {
-				node.url = `${base}/school/tcd/electronics-a-info-tech/${node.url.slice(3)}`;
+			const localImage = node.type === 'image' && node.url.match(/^(?:\.\.\/|\.\/)?(image[^/]*)$/);
+			if (localImage) {
+				node.url = `${base}/school/${coursePath}/${localImage[1]}`;
 			}
 			for (const child of node.children ?? []) visit(child);
 		};

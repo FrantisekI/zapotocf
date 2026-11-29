@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const coursePath = 'school/tcd/electronics-a-info-tech';
+const lessons = (await getCollection('school'))
+	.filter((lesson) => lesson.id.startsWith('tcd/electronics-a-info-tech/'))
+	.sort((a, b) => a.id.localeCompare(b.id));
+const lessonSlug = (lesson) => lesson.id.split('/').at(-1);
+const lessonTitle = (lesson) => lesson.data.title ?? lessonSlug(lesson)?.toUpperCase();
+---
+
+<SiteLayout
+	title="Electronics and information technology — TCD study notes"
+	description="Trinity College Dublin electronics and information technology lecture notes."
+>
+	<div class="wrap">
+		<header class="page-hero">
+			<p><a href={`${base}/tcd/`}>Trinity College Dublin</a></p>
+			<span class="eyebrow">Course notes</span>
+			<h1>Electronics and information technology</h1>
+			<p class="section-lead">Lecture notes from Trinity College Dublin.</p>
+		</header>
+
+		<section class="course-list" aria-labelledby="lecture-list-title">
+			<h2 id="lecture-list-title">Notes and downloads</h2>
+			<div class="course-table-wrap" tabindex="0" aria-label="Notes and download options">
+				<table class="course-downloads">
+					<thead><tr><th scope="col">Notes</th><th scope="col">Read online</th><th scope="col">Markdown</th><th scope="col">ZIP with images</th></tr></thead>
+					<tbody>
+						<tr>
+							<th scope="row">Whole subject</th>
+							<td>All lectures</td>
+							<td><a href={`${base}/${coursePath}/notes.md`} download>Download .md</a></td>
+							<td><a href={`${base}/${coursePath}/notes.zip`} download>Download .zip</a></td>
+						</tr>
+						{lessons.map((lesson) => (
+							<tr>
+								<th scope="row">{lessonTitle(lesson)}</th>
+								<td><a href={`${base}/${coursePath}/${lessonSlug(lesson)}/`}>Read lecture</a></td>
+								<td><a href={`${base}/${coursePath}/${lessonSlug(lesson)}.md`} download>Download .md</a></td>
+								<td><a href={`${base}/${coursePath}/${lessonSlug(lesson)}.zip`} download>Download .zip</a></td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</section>
+	</div>
+</SiteLayout>

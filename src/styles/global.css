@@ -536,16 +536,16 @@ main {
 	padding-top: 28px;
 }
 
-.course-list ol {
-	columns: 2;
-	padding-left: 1.4em;
-}
-
-.course-list li { padding: 4px 0; }
+.course-table-wrap { max-width: 100%; overflow-x: auto; }
+.course-downloads { width: 100%; border-collapse: collapse; text-align: left; }
+.course-downloads th, .course-downloads td { border-bottom: 1px solid var(--color-line); padding: 12px 14px; }
+.course-downloads thead th { color: var(--color-muted); font-size: 0.88rem; }
+.course-downloads tbody th { white-space: nowrap; }
 .course-list p, .note-page > p { color: var(--color-muted); }
 .note-page { padding-top: 52px; }
 .note-page h1 { margin-top: 24px; }
 .note-nav { display: flex; justify-content: space-between; border-bottom: 1px solid var(--color-line); padding-bottom: 18px; }
+.note-nav--bottom { margin-top: 34px; border-top: 1px solid var(--color-line); border-bottom: 0; padding: 18px 0 0; }
 .note-content { max-width: 78ch; margin: 34px auto; overflow-wrap: anywhere; }
 .note-content img { height: auto; margin: 20px auto; border-radius: 12px; }
 .note-content pre { overflow-x: auto; padding: 18px; border-radius: 12px; background: var(--color-surface-blue); }

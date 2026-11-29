@@ -1,0 +1,27 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<SiteLayout
+	title="Trinity College Dublin — study notes"
+	description="Subjects and course notes from my exchange year at Trinity College Dublin."
+>
+	<div class="wrap">
+		<header class="page-hero">
+			<span class="eyebrow">Study notes · Dublin</span>
+			<h1>Trinity College Dublin</h1>
+			<p class="section-lead">Subjects and notes from my exchange year.</p>
+		</header>
+
+		<section class="school-list" aria-label="Subjects">
+			<article class="card card--yellow">
+				<span class="card-label">2026–27</span>
+				<h2>Electronics and information technology</h2>
+				<p>Lecture notes, organized by lecture.</p>
+				<a href={`${base}/tcd/electronics-a-info-tech/`}>Open subject →</a>
+			</article>
+		</section>
+	</div>
+</SiteLayout>

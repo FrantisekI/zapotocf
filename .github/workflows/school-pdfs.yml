@@ -1,0 +1,42 @@
+name: Build school PDFs
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/school/tcd/electronics-a-info-tech/**'
+      - 'public/school/tcd/electronics-a-info-tech/image*'
+      - 'scripts/build-school-pdfs.py'
+      - '.github/workflows/school-pdfs.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/content/school/tcd/electronics-a-info-tech/**'
+      - 'public/school/tcd/electronics-a-info-tech/image*'
+      - 'scripts/build-school-pdfs.py'
+      - '.github/workflows/school-pdfs.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-pandoc@v2
+        with:
+          pandoc-version: '3.7.0.2'
+      - name: Install XeLaTeX and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y texlive-xetex texlive-latex-recommended texlive-fonts-recommended
+      - name: Generate lecture and course PDFs
+        run: python3 scripts/build-school-pdfs.py
+      - name: Commit generated PDFs
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add public/school/tcd/electronics-a-info-tech/*.pdf
+          git diff --cached --quiet || git commit -m "docs: regenerate TCD PDFs"
+          git push

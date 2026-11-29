@@ -1,5 +1,5 @@
 const courseImages = 'https://zapotocf.vercel.app/school/tcd/electronics-a-info-tech/';
-const imageReference = () => /(\]\()(?:\.\.\/|https?:\/\/[^\s)]*\/)(image[\w.-]+\.(?:png|jpe?g|gif|webp|svg))(\))/gi;
+const imageReference = () => /(\]\()(?:\.\.\/|https?:\/\/[^\s)]*\/)(image[\w.-]*\.(?:png|jpe?g|gif|webp|svg))(\))/gi;
 
 export function markdownForDownload(markdown: string) {
 	return markdown.replace(

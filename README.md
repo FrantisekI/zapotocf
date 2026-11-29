@@ -52,13 +52,19 @@ routes are also kept for compatibility.
 ## Lecture downloads
 
 The course page offers each lecture online, as plain Markdown, or as a ZIP
-containing the Markdown and referenced images. Course-wide Markdown and ZIP
-exports are available there too. In ZIP files, image links are relative to the
-included `images/` directory. Plain Markdown links to the stable
-`zapotocf.vercel.app` image URLs.
+containing the Markdown and referenced images, or as a PDF. Course-wide
+Markdown, ZIP, and PDF exports are available there too. In ZIP files, image
+links are relative to the included `images/` directory. Plain Markdown links
+to the stable `zapotocf.vercel.app` image URLs.
 
 Export routes are generated at build time, so adding or changing notes means
 rebuilding and redeploying the site. There is no browser upload backend.
+The PDF workflow uses Pandoc and XeLaTeX and commits generated PDFs under
+`public/school/tcd/electronics-a-info-tech/` so Vercel can serve them as static
+files. It pins Pandoc to 3.7.0.2 and installs XeLaTeX from Ubuntu packages.
+Install Pandoc and XeLaTeX locally before running
+`python3 scripts/build-school-pdfs.py` to regenerate them. The same files
+update automatically when lecture notes or images change on `main`.
 
 ## Deploying
 

@@ -27,13 +27,14 @@ const lessonTitle = (lesson) => lesson.data.title ?? lessonSlug(lesson)?.toUpper
 			<h2 id="lecture-list-title">Notes and downloads</h2>
 			<div class="course-table-wrap" tabindex="0" aria-label="Notes and download options">
 				<table class="course-downloads">
-					<thead><tr><th scope="col">Notes</th><th scope="col">Read online</th><th scope="col">Markdown</th><th scope="col">ZIP with images</th></tr></thead>
+					<thead><tr><th scope="col">Notes</th><th scope="col">Read online</th><th scope="col">Markdown</th><th scope="col">ZIP with images</th><th scope="col">PDF</th></tr></thead>
 					<tbody>
 						<tr>
 							<th scope="row">Whole subject</th>
 							<td>All lectures</td>
 							<td><a href={`${base}/${coursePath}/notes.md`} download>Download .md</a></td>
 							<td><a href={`${base}/${coursePath}/notes.zip`} download>Download .zip</a></td>
+							<td><a href={`${base}/${coursePath}/notes.pdf`} download>Download .pdf</a></td>
 						</tr>
 						{lessons.map((lesson) => (
 							<tr>
@@ -41,6 +42,7 @@ const lessonTitle = (lesson) => lesson.data.title ?? lessonSlug(lesson)?.toUpper
 								<td><a href={`${base}/${coursePath}/${lessonSlug(lesson)}/`}>Read lecture</a></td>
 								<td><a href={`${base}/${coursePath}/${lessonSlug(lesson)}.md`} download>Download .md</a></td>
 								<td><a href={`${base}/${coursePath}/${lessonSlug(lesson)}.zip`} download>Download .zip</a></td>
+								<td><a href={`${base}/${coursePath}/${lessonSlug(lesson)}.pdf`} download>Download .pdf</a></td>
 							</tr>
 						))}
 					</tbody>

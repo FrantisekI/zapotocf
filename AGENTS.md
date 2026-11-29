@@ -20,6 +20,9 @@ file and `README.md` before making structural changes.
   `src/lib/school-downloads.ts` together. ZIP Markdown uses paths relative to
   the included `images/` directory. Online Markdown uses the stable Vercel
   hostname defined in that helper.
+- PDFs are generated from the source notes by `scripts/build-school-pdfs.py`.
+  The GitHub Actions workflow regenerates and commits the PDFs when notes or
+  images change on `main`; do not hand-edit generated PDFs.
 - The site is statically built; do not assume a server or database is present
   at runtime. Download endpoints run during the build and produce static files.
 - Keep the existing legacy `/kariera/` and `/konicky/` routes unless a
@@ -42,5 +45,6 @@ file and `README.md` before making structural changes.
 - Keep dependencies pinned through `package-lock.json`; use `npm ci` for a
   clean install.
 - Run `npm run build` for a focused site-wide check. For export changes, also
-  inspect the generated Markdown and validate generated ZIPs with `unzip -t`.
+  inspect the generated Markdown, validate generated ZIPs with `unzip -t`, and
+  validate generated PDFs with `pdfinfo` or another PDF reader.
 - Do not commit generated `dist/` output.

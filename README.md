@@ -1,26 +1,74 @@
-# František’s website
+# František Zápotocký — personal website
 
-A small, static Astro site for my portfolio, interests, and study notes.
-The production deployment is at <https://zapotocf.vercel.app/>.
+An English-language personal site and study-notes archive built with Astro.
+The production site is [zapotocf.vercel.app](https://zapotocf.vercel.app/).
 
-## Run locally
+## Get started
+
+Requirements: Node.js 22 and npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Build and preview the static site with `npm run build` and `npm run preview`.
+Build the static site with `npm run build`; preview the result with
+`npm run preview`. The build output goes to `dist/`.
 
-## Editing
+## Site map
 
-- The site copy is in English.
-- The palette is defined at the top of `src/styles/global.css` as CSS variables.
-- The homepage is `src/pages/index.astro`; study notes start at `src/pages/school/index.astro`.
-- TCD electronics notes are copied from their source repository with `python3 scripts/sync-school-notes.py /path/to/electronics_a_info_tech`. They render at stable `/school/tcd/electronics-a-info-tech/l01/` through `/l09/` URLs.
-- To automate updates when the private notes repo changes, follow [the sync setup](docs/sync-school-notes.md). Imported notes become public website source files.
-- The existing `/kariera/` and `/konicky/` routes are kept for compatibility and now use English copy.
-- The site is static, so updating notes currently rebuilds and redeploys the site. A browser based upload page is not implemented.
-- School formulas render with pinned KaTeX assets; copying a formula gives its `$...$` or `$$...$$` source.
+| URL | Content |
+| --- | --- |
+| `/` | Portfolio home page |
+| `/school/` | Study notes index |
+| `/tcd/` | Trinity College Dublin subjects |
+| `/tcd/electronics-a-info-tech/` | Electronics course and downloads |
+| `/school/tcd/electronics-a-info-tech/lNN/` | Individual lecture notes |
+| `/blog/` | Blog posts |
 
-Vercel deploys pushes to `main`; GitHub Actions checks each push with `npm ci` and `npm run build`. The local build defaults to the university server's `/~zapotocf` base path, while Vercel uses `/` and the `PUBLIC_SITE_URL` project environment variable.
+Lecture URLs are intentionally stable. Keep the `lNN` naming and existing
+routes when reorganizing note content. The older `/kariera/` and `/konicky/`
+routes are also kept for compatibility.
+
+## Updating content
+
+- **Blog:** edit or add Markdown/MDX files in `src/content/blog/`.
+- **TCD lectures:** the private notes repository is the canonical source.
+  Import approved `lNN.md` files and images with:
+
+  ```sh
+  python3 scripts/sync-school-notes.py /path/to/electronics_a_info_tech
+  ```
+
+  The script replaces this website's lecture files and `image*` assets. Review
+  its changes before committing. Notes committed here become public. See
+  [the notes sync guide](docs/sync-school-notes.md) for the optional GitHub
+  Actions workflow.
+
+- **Design:** the palette variables are near the top of
+  `src/styles/global.css`. Shared layout and navigation live in
+  `src/layouts/` and `src/components/`.
+
+## Lecture downloads
+
+The course page offers each lecture online, as plain Markdown, or as a ZIP
+containing the Markdown and referenced images. Course-wide Markdown and ZIP
+exports are available there too. In ZIP files, image links are relative to the
+included `images/` directory. Plain Markdown links to the stable
+`zapotocf.vercel.app` image URLs.
+
+Export routes are generated at build time, so adding or changing notes means
+rebuilding and redeploying the site. There is no browser upload backend.
+
+## Deploying
+
+GitHub Actions runs `npm ci` and `npm run build` for pushes and pull requests
+to `main`. The Vercel project deploys from GitHub. The local build defaults to
+the university server's `/~zapotocf` base path; Vercel uses `/`. Astro's
+canonical site URL can be set with `PUBLIC_SITE_URL`.
+
+For local validation, run:
+
+```sh
+npm run build
+```

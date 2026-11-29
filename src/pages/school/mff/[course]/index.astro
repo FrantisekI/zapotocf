@@ -3,21 +3,24 @@ import { getCollection } from 'astro:content';
 import courses from '../../../../data/school-courses.json';
 import SiteLayout from '../../../../layouts/SiteLayout.astro';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+	const notes = await getCollection('school');
 	return courses.filter((course) => course.school === 'mff').map((course) => ({
 		params: { course: course.slug },
-		props: { course },
+		props: {
+			course,
+			lessons: course.kind === 'notes'
+				? notes
+					.filter((lesson) => lesson.id.startsWith(`mff/${course.slug}/`))
+					.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }))
+				: [],
+		},
 	}));
 }
 
-const { course } = Astro.props;
+const { course, lessons } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const coursePath = `school/mff/${course.slug}`;
-const lessons = course.kind === 'notes'
-	? (await getCollection('school'))
-		.filter((lesson) => lesson.id.startsWith(`mff/${course.slug}/`))
-		.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }))
-	: [];
 const lessonSlug = (lesson) => lesson.id.split('/').at(-1);
 const lessonTitle = (lesson) => lesson.data.title ?? `Lecture ${Number(lessonSlug(lesson).match(/^l(\d+)/i)?.[1])}`;
 ---

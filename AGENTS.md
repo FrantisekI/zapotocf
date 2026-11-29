@@ -10,6 +10,8 @@ changes.
 - Keep public note URLs stable. Current lecture pages use
   `/school/tcd/electronics-a-info-tech/lNN/`; the TCD course index is at
   `/tcd/` and its subject page is at `/tcd/electronics-a-info-tech/`.
+- Use English route names for portfolio pages, including `/career/` and
+  `/hobbies/`.
 - Keep lecture Markdown downloads at `.../lNN.md`, ZIP downloads at
   `.../lNN.zip`, and PDF downloads at `.../lNN.pdf`; course exports are
   `.../notes.md`, `.../notes.zip`, and `.../notes.pdf`.
@@ -33,8 +35,7 @@ changes.
   images change on `main`; do not hand-edit generated PDFs.
 - The site is statically built; do not assume a server or database is present
   at runtime. Download endpoints run during the build and produce static files.
-- Keep the existing legacy `/kariera/` and `/konicky/` routes unless a
-  deliberate compatibility change is requested.
+- Use English route names such as `/career/` and `/hobbies/` for new pages.
 
 ## Where things live
 

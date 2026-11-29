@@ -20,6 +20,8 @@ Build the static site with `npm run build`; preview the result with
 | URL | Content |
 | --- | --- |
 | `/` | Portfolio home page |
+| `/career/` | Education, experience, and awards |
+| `/hobbies/` | Hobbies and interests |
 | `/school/` | Study notes index |
 | `/school/mff/` | Charles University courses and materials |
 | `/school/mff/advanced-cpp/` | Course notes and downloads |
@@ -31,9 +33,9 @@ Build the static site with `npm run build`; preview the result with
 
 Lecture URLs are intentionally stable. Keep the `lNN` naming and existing
 routes when reorganizing note content. New MFF course URLs use
-`/school/mff/<course-slug>/`. The older `/kariera/` and `/konicky/` routes are
-also kept for compatibility. Site navigation and descriptions are in English;
-imported MFF materials stay in Czech and are labelled as such.
+`/school/mff/<course-slug>/`. Career and hobby pages use English routes. Site
+navigation and descriptions are in English; imported MFF materials stay in
+Czech and are labelled as such.
 
 ## Updating content
 

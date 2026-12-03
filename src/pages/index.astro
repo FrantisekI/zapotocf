@@ -71,6 +71,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 					<span class="card-label">C# · web</span>
 				</article>
 			</div>
+			<p class="secondary-project"><a href={`${base}/school/mff/water-point-statistics/`}>A statistics notebook on water points and night lights →</a></p>
 		</section>
 
 		<section class="section" id="about" aria-labelledby="about-title">
@@ -161,3 +162,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 		</section>
 	</div>
 </SiteLayout>
+
+<style>
+	.secondary-project { margin: 1.25rem 0 0; text-align: right; font-size: .9rem; opacity: .8; }
+</style>

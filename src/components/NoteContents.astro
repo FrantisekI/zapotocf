@@ -1,0 +1,10 @@
+---
+const { headings } = Astro.props;
+---
+
+{headings.length > 0 && <nav class="note-contents" aria-label="Table of contents">
+	<strong>Contents</strong>
+	<ul>
+		{headings.map((heading) => <li style={`--heading-depth: ${heading.depth}`}><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
+	</ul>
+</nav>}

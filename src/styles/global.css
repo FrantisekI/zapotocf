@@ -552,12 +552,28 @@ main {
 .note-page h1 { margin-top: 24px; }
 .note-nav { display: flex; justify-content: space-between; border-bottom: 1px solid var(--color-line); padding-bottom: 18px; }
 .note-nav--bottom { margin-top: 34px; border-top: 1px solid var(--color-line); border-bottom: 0; padding: 18px 0 0; }
+.note-contents { max-width: 78ch; margin: 24px auto; padding: 16px 20px; border: 1px solid var(--color-line); border-radius: 12px; }
+.note-contents ul { margin: 8px 0 0; padding-left: 0; list-style: none; }
+.note-contents li { padding-left: calc((var(--heading-depth) - 1) * 1.5rem); }
 .note-content { max-width: 78ch; margin: 34px auto; overflow-wrap: anywhere; }
 .note-content img { height: auto; margin: 20px auto; border-radius: 12px; }
 .note-content pre { overflow-x: auto; padding: 18px; border-radius: 12px; background: var(--color-surface-blue); }
 .note-content blockquote { border-left: 4px solid var(--color-accent); margin-inline: 0; padding-left: 18px; color: var(--color-muted); }
 .note-content table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
 .note-content th, .note-content td { border: 1px solid var(--color-line); padding: 7px 10px; }
+
+@media (min-width: 1600px) {
+	.note-contents {
+		position: fixed;
+		top: 88px;
+		left: calc((100vw - 1080px) / 2 - 280px);
+		width: 260px;
+		max-height: calc(100vh - 112px);
+		margin: 0;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+	}
+}
 
 .site-footer {
 	margin-top: 88px;

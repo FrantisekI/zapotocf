@@ -35,7 +35,7 @@ jobs:
       - name: Install XeLaTeX and fonts
         run: |
           sudo apt-get update
-          sudo apt-get install --no-install-recommends -y texlive-xetex texlive-latex-recommended texlive-fonts-recommended
+          sudo apt-get install --no-install-recommends -y lmodern texlive-xetex texlive-latex-recommended texlive-fonts-recommended
       - name: Generate lecture and course PDFs
         run: python3 scripts/build-school-pdfs.py
       - name: Commit generated PDFs

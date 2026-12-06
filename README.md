@@ -29,34 +29,37 @@ Build the static site with `npm run build`; preview the result with
 | `/school/tcd/` | Trinity College Dublin subjects |
 | `/school/tcd/electronics-a-info-tech/` | Electronics course and downloads |
 | `/school/tcd/electronics-a-info-tech/lNN/` | Individual TCD lecture notes |
+| `/school/tcd/computational-mathematics/` | Computational mathematics notes and downloads |
+| `/school/tcd/microprocessor-systems/` | Microprocessor systems notes and downloads |
 | `/blog/` | Blog posts |
 
 Lecture URLs are intentionally stable. Keep the `lNN` naming and existing
-routes when reorganizing note content. New MFF course URLs use
-`/school/mff/<course-slug>/`. Career and hobby pages use English routes. Site
-navigation and descriptions are in English; imported MFF materials stay in
-Czech and are labelled as such.
+routes when reorganizing note content. Course URLs use
+`/school/<school>/<course-slug>/`. Career and hobby pages use English routes.
+Site navigation and descriptions are in English; imported study materials
+retain their source language and are labelled as such.
 
 ## Updating content
 
 - **Blog:** edit or add Markdown/MDX files in `src/content/blog/`.
 - **Lecture notes:** the private `MFF_IPP_od2024` repository is the canonical
-  source. Import a course's `l*.md` files and `image*` assets with:
+  source. To refresh an existing course manually, run:
 
   ```sh
-  python3 scripts/sync-school-notes.py /path/to/neproceduralni_prg --school mff --slug nonprocedural-programming
+  python3 scripts/sync-school-notes.py /path/to/MFF_IPP_od2024/tcd/comp_math --school tcd --slug computational-mathematics
   ```
 
-  The four published MFF courses are `nonprocedural-programming`,
-  `advanced-cpp`, `programming-in-csharp`, and
-  `high-performance-software-development`. Their titles, descriptions, and
-  language labels are in `src/data/school-courses.json`. Keep each URL slug
-  stable. To add a course, add a `kind: "notes"` entry there and sync its
-  source folder with a new slug. The script replaces that course's copied
-  lecture files and `image*` assets; review the changes before committing.
-  Notes committed here become public. See
-  [the course sync guide](docs/sync-school-notes.md) for all commands and
-  optional automation from the private repository.
+  To add a course, run `python3 scripts/add-school-course.py SOURCE SCHOOL/SLUG`.
+  It asks for the title and language, copies lecture Markdown and images, and
+  updates both the website manifest and private publishing map. For example:
+
+  ```sh
+  python3 scripts/add-school-course.py /path/to/MFF_IPP_od2024/tcd/new_course tcd/new-course
+  ```
+
+  Review the copied notes before committing: they become public. Commit the
+  website changes to this repo and the publishing map to the private notes
+  repo. See [the course sync guide](docs/sync-school-notes.md) for details.
 
 - **Anki materials:** the Automata and Grammars page publishes the original
   `.apkg` deck and its `.txt` text export. To update them, copy both files from

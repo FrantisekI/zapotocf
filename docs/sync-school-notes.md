@@ -17,23 +17,25 @@ files and `image*` assets, so run it with the correct source folder and slug.
 | `cpp_pokrocile` | `advanced-cpp` | `python3 scripts/sync-school-notes.py /path/to/cpp_pokrocile --school mff --slug advanced-cpp` |
 | `programovaniCsh` | `programming-in-csharp` | `python3 scripts/sync-school-notes.py /path/to/programovaniCsh --school mff --slug programming-in-csharp` |
 | `vyvoj_vys_v_sW` | `high-performance-software-development` | `python3 scripts/sync-school-notes.py /path/to/vyvoj_vys_v_sW --school mff --slug high-performance-software-development` |
+| `tcd/comp_math` | `computational-mathematics` | `python3 scripts/sync-school-notes.py /path/to/tcd/comp_math --school tcd --slug computational-mathematics` |
+| `tcd/micropr_sys` | `microprocessor-systems` | `python3 scripts/sync-school-notes.py /path/to/tcd/micropr_sys --school tcd --slug microprocessor-systems` |
 | `tcd/electronics_a_info_tech` | `electronics-a-info-tech` | `python3 scripts/sync-school-notes.py /path/to/electronics_a_info_tech --school tcd --slug electronics-a-info-tech` |
 
 The existing source filenames determine lecture URLs. Keep them when updating
-notes. The MFF course title, description, language, and slug are in
-`src/data/school-courses.json`. To add a new MFF notes course:
+notes. To add a course, run this from the website checkout:
 
-1. Add an entry with `school: "mff"`, a stable lowercase `slug`, an English
-   `title` and `description`, `language: "Czech"`, and `kind: "notes"`.
-2. Run the sync script on its source folder with the same slug.
-3. Review `src/content/school/mff/<slug>/` and
-   `public/school/mff/<slug>/`; add only notes and images intended for public
-   release.
-4. Run `python3 scripts/build-school-pdfs.py` if Pandoc and XeLaTeX are
-   installed, then `npm run build`. The PDF workflow also regenerates PDFs
-   automatically after the source files reach `main`.
-5. Commit the notes and assets. Their Markdown, ZIP, and PDF exports become
-   available at `/school/mff/<slug>/` after deployment.
+```sh
+python3 scripts/add-school-course.py /path/to/MFF_IPP_od2024/tcd/new_course tcd/new-course
+```
+
+The destination is `<school>/<slug>` (`mff` or `tcd`). The script asks for the
+course title and note language, copies only lecture Markdown and supported
+`image*` files, adds the course manifest entry, and registers the source path
+in the private repository's `school-publishing.json`. It refuses to overwrite
+an existing course. Review the copied notes and images before committing;
+they become public. Commit the website changes to this repo and the mapping
+change to the private repo. After both reach their default branches, future
+note pushes publish automatically and this site regenerates the PDFs.
 
 ## Update the Anki deck
 
@@ -44,59 +46,11 @@ commit them. Both files are published as-is.
 
 ## Automate sync from the private repository
 
-To publish updates automatically, add a fine-grained GitHub token with Contents
-read/write access only to `FrantisekI/zapotocf` as the secret
-`WEBSITE_SYNC_TOKEN` in the private notes repository. Add this workflow there:
-
-```yaml
-name: Publish study materials
-on:
-  push:
-    branches: [main]
-    paths:
-      - 'tcd/electronics_a_info_tech/**'
-      - 'neproceduralni_prg/**'
-      - 'cpp_pokrocile/**'
-      - 'programovaniCsh/**'
-      - 'vyvoj_vys_v_sW/**'
-      - 'automaty_gramatiky/Autogramy26.apkg'
-      - 'automaty_gramatiky/Autogramy26.txt'
-
-permissions:
-  contents: read
-
-jobs:
-  publish:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          path: notes
-      - uses: actions/checkout@v4
-        with:
-          repository: FrantisekI/zapotocf
-          token: ${{ secrets.WEBSITE_SYNC_TOKEN }}
-          path: site
-      - name: Sync lecture notes and images
-        working-directory: site
-        run: |
-          python3 scripts/sync-school-notes.py ../notes/neproceduralni_prg --school mff --slug nonprocedural-programming
-          python3 scripts/sync-school-notes.py ../notes/cpp_pokrocile --school mff --slug advanced-cpp
-          python3 scripts/sync-school-notes.py ../notes/programovaniCsh --school mff --slug programming-in-csharp
-          python3 scripts/sync-school-notes.py ../notes/vyvoj_vys_v_sW --school mff --slug high-performance-software-development
-          python3 scripts/sync-school-notes.py ../notes/tcd/electronics_a_info_tech --school tcd --slug electronics-a-info-tech
-          cp ../notes/automaty_gramatiky/Autogramy26.apkg public/school/mff/automata-and-grammars/
-          cp ../notes/automaty_gramatiky/Autogramy26.txt public/school/mff/automata-and-grammars/
-      - name: Commit published materials
-        working-directory: site
-        run: |
-          git config user.name github-actions[bot]
-          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add src/content/school public/school
-          git diff --cached --quiet || git commit -m "Update published study materials"
-          git push
-```
-
-The token push triggers the website's PDF generation workflow and Vercel
-deployment. Publishing makes the selected notes, images, and Anki files
-public; confirm each source folder contains only material you intend to share.
+The private repository's `.github/workflows/publish-study-notes.yml` reads the
+approved source paths from `school-publishing.json` and publishes only those
+lecture Markdown files and images. Before its first run, add a fine-grained
+GitHub token with Contents read/write access only to `FrantisekI/zapotocf` as
+the `WEBSITE_SYNC_TOKEN` secret in the private repository. Its push triggers
+this website's PDF generation workflow and Vercel deployment. Publishing makes
+the mapped notes and images public; keep each mapped source folder limited to
+material approved for this site.

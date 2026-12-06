@@ -40,6 +40,22 @@
 		"kind": "notes"
 	},
 	{
+		"school": "tcd",
+		"slug": "computational-mathematics",
+		"title": "Computational Mathematics",
+		"description": "Czech lecture notes on computational mathematics.",
+		"language": "Czech",
+		"kind": "notes"
+	},
+	{
+		"school": "tcd",
+		"slug": "microprocessor-systems",
+		"title": "Microprocessor Systems",
+		"description": "Czech lecture notes on microprocessor systems.",
+		"language": "Czech",
+		"kind": "notes"
+	},
+	{
 		"school": "mff",
 		"slug": "automata-and-grammars",
 		"title": "Automata and Grammars",

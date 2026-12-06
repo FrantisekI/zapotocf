@@ -1,9 +1,9 @@
 ---
-import courses from '../../../data/school-courses.json';
+import { schoolCourseRoutes } from '../../../lib/school-course-routes';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const mffCourses = courses.filter((course) => course.school === 'mff');
+const mffCourses = schoolCourseRoutes.filter((course) => course.school === 'mff');
 ---
 
 <SiteLayout title="Charles University — study notes" description="Course notes and study resources from the Faculty of Mathematics and Physics, Charles University.">

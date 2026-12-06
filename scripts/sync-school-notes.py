@@ -1,17 +1,47 @@
 #!/usr/bin/env python3
 """Copy lecture Markdown and local image assets into the public website repo."""
 import argparse
+import json
 import re
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
 parser = argparse.ArgumentParser()
-parser.add_argument('source', type=Path, help='course directory containing l*.md files and image assets')
-parser.add_argument('--school', required=True, help='URL grouping, for example tcd or mff')
-parser.add_argument('--slug', required=True, help='stable URL slug for this course')
+parser.add_argument('source', type=Path, nargs='?', help='course directory containing l*.md files and image assets')
+parser.add_argument('--school', help='URL grouping, for example tcd or mff')
+parser.add_argument('--slug', help='stable URL slug for this course')
+parser.add_argument('--manifest', type=Path, help='sync every course listed in a publishing manifest')
+parser.add_argument('--source-root', type=Path, help='private repository root used with --manifest')
 args = parser.parse_args()
+
+if args.manifest:
+	if args.source or args.school or args.slug or not args.source_root:
+		parser.error('--manifest requires --source-root and cannot be combined with source, --school, or --slug')
+	source_root = args.source_root.resolve()
+	publications = json.loads(args.manifest.read_text())
+	if not isinstance(publications, list):
+		raise SystemExit('Publishing manifest must contain a list of courses')
+	for course in publications:
+		if not isinstance(course, dict) or not all(isinstance(course.get(key), str) for key in ('source', 'school', 'slug')):
+			raise SystemExit('Each publishing entry needs source, school, and slug fields')
+		source = (source_root / course['source']).resolve()
+		try:
+			source.relative_to(source_root)
+		except ValueError:
+			raise SystemExit(f'Publishing source must stay inside {source_root}: {course["source"]}')
+		subprocess.run([
+			sys.executable, str(Path(__file__).resolve()), str(source),
+			'--school', course['school'], '--slug', course['slug'],
+		], check=True, cwd=ROOT)
+	parser.exit()
+
+if not args.source or not args.school or not args.slug or args.source_root:
+	parser.error('provide source, --school, and --slug, or use --manifest with --source-root')
+
 source = args.source.resolve()
 if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', args.school) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', args.slug):
 	raise SystemExit('School and course slug must use lowercase letters, digits, and hyphens')

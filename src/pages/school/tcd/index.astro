@@ -1,7 +1,9 @@
 ---
 import SiteLayout from '../../../layouts/SiteLayout.astro';
+import courses from '../../../data/school-courses.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const tcdCourses = courses.filter((course) => course.school === 'tcd');
 ---
 
 <SiteLayout
@@ -16,12 +18,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 		</header>
 
 		<section class="school-list" aria-label="Subjects">
-			<article class="card card--yellow">
-				<span class="card-label">2026–27</span>
-				<h2>Electronics and information technology</h2>
-				<p>Lecture notes, organized by lecture.</p>
-				<a href={`${base}/school/tcd/electronics-a-info-tech/`}>Open subject →</a>
-			</article>
+			{tcdCourses.map((course, index) => (
+				<article class={`card ${['card--blue', 'card--pink', 'card--yellow'][index % 3]}`}>
+					<span class="card-label">{course.language} materials</span>
+					<h2>{course.title}</h2>
+					<p>{course.description}</p>
+					<a href={`${base}/school/tcd/${course.slug}/`}>Open subject →</a>
+				</article>
+			))}
 		</section>
 	</div>
 </SiteLayout>

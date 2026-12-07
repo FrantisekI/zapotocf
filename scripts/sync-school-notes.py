@@ -10,6 +10,47 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+
+def normalize_display_math(markdown):
+	lines = markdown.splitlines()
+	result = []
+	i = 0
+	fence = None
+	while i < len(lines):
+		fence_match = re.match(r'^\s*(?:>\s*)*(`{3,}|~{3,})', lines[i])
+		if fence is not None or fence_match:
+			if fence_match and (fence is None or fence_match.group(1)[0] == fence):
+				fence = None if fence is not None else fence_match.group(1)[0]
+			result.append(lines[i])
+			i += 1
+			continue
+
+		match = re.match(r'^(\s*(?:>\s*)*)\$\$(.*)$', lines[i])
+		if not match or not match.group(2):
+			result.append(lines[i])
+			i += 1
+			continue
+
+		prefix, body = match.groups()
+		if body.endswith('$$'):
+			result.append(lines[i])
+			i += 1
+			continue
+
+		body = [body]
+		end = next((j for j in range(i + 1, len(lines))
+			if lines[j].removeprefix(prefix).rstrip().endswith('$$')), None)
+		if end is None:
+			result.extend(lines[i:])
+			break
+		body.extend(line.removeprefix(prefix) for line in lines[i + 1:end])
+		body.append(lines[end].removeprefix(prefix).rstrip()[:-2])
+
+		result.extend([prefix + '$$', *(prefix + line for line in body), prefix + '$$'])
+		i = end + 1
+
+	return '\n'.join(result) + ('\n' if markdown.endswith('\n') else '')
+
 parser = argparse.ArgumentParser()
 parser.add_argument('source', type=Path, nargs='?', help='course directory containing l*.md files and image assets')
 parser.add_argument('--school', help='URL grouping, for example tcd or mff')
@@ -59,7 +100,7 @@ for old in PUBLIC_IMAGES.glob('image*'):
 		old.unlink()
 
 for note in sorted(source.glob('l[0-9]*.md')):
-	content = note.read_text()
+	content = normalize_display_math(note.read_text())
 	content = re.sub(r'\[[^\]]*\]\(teacher_notes/[^)]*\)', '', content)
 	content = re.sub(
 		r'\]\((?:/~zapotocf/)?school/[^)]*/(image[^)]+)\)',

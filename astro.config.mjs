@@ -1,6 +1,8 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 
 const site = process.env.PUBLIC_SITE_URL ??
 	(process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://www.ms.mff.cuni.cz');
@@ -21,10 +23,22 @@ function schoolImagePaths() {
 	};
 }
 
+function displayMath() {
+	return (tree, file) => {
+		const visit = (node) => {
+			if (node.type === 'inlineMath' && file.value.slice(node.position.start.offset, node.position.end.offset).startsWith('$$')) {
+				node.data.hProperties.className = ['language-math', 'math-display'];
+			}
+			for (const child of node.children ?? []) visit(child);
+		};
+		visit(tree);
+	};
+}
+
 export default defineConfig({
 	site,
 	base,
-	markdown: { remarkPlugins: [schoolImagePaths] },
+	markdown: { remarkPlugins: [remarkMath, displayMath, schoolImagePaths], rehypePlugins: [rehypeKatex] },
 	integrations: [mdx(), sitemap()],
 	output: 'static',
 	build: { assets: 'assets' },

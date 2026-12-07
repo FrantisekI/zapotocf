@@ -28,7 +28,7 @@ const schoolName = course.school === 'mff' ? 'Charles University' : 'Trinity Col
 
 <SiteLayout title={`${lessonTitle} — ${course.title}`} description={`${course.language} lecture notes for ${course.title}.`} math>
 	<article class="wrap note-page">
-		<p><a href={`${base}/school/`}>School notes</a> / <a href={`${base}/school/${course.school}/`}>{schoolName}</a> / <a href={`${base}/${coursePath}/`}>{course.title}</a></p>
+		<p><a href={`${base}/school/`}>School notes</a> / <a href={`${base}/school/${course.school}/`}>{schoolName}</a> / <a href={`${base}/school/${coursePath}/`}>{course.title}</a></p>
 		<span class="eyebrow">{course.language} notes</span>
 		<h1>{lessonTitle}</h1>
 		<p><a href={`${base}/school/${coursePath}/${lessonSlug}.md`} download>Download Markdown</a> · <a href={`${base}/school/${coursePath}/${lessonSlug}.pdf`} download>Download PDF</a></p>

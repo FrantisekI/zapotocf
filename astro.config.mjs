@@ -35,10 +35,26 @@ function displayMath() {
 	};
 }
 
+function scrollableMath() {
+	return (tree) => {
+		const visit = (node) => {
+			if (!node.children) return;
+			node.children = node.children.map((child) => {
+				if (child.type === 'element' && child.properties.className?.includes('katex-display')) {
+					return { type: 'element', tagName: 'span', properties: { className: ['math-scroll'] }, children: [child] };
+				}
+				visit(child);
+				return child;
+			});
+		};
+		visit(tree);
+	};
+}
+
 export default defineConfig({
 	site,
 	base,
-	markdown: { remarkPlugins: [remarkMath, displayMath, schoolImagePaths], rehypePlugins: [rehypeKatex] },
+	markdown: { remarkPlugins: [remarkMath, displayMath, schoolImagePaths], rehypePlugins: [rehypeKatex, scrollableMath] },
 	integrations: [mdx(), sitemap()],
 	output: 'static',
 	build: { assets: 'assets' },

@@ -1,9 +1,9 @@
 ---
 import SiteLayout from '../../../layouts/SiteLayout.astro';
-import { schoolCourseRoutes } from '../../../lib/school-course-routes';
+import courses from '../../../data/school-courses.json';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const tcdCourses = schoolCourseRoutes.filter((course) => course.school === 'tcd');
+const tcdCourses = courses.filter((course) => course.school === 'tcd' && course.published !== false);
 ---
 
 <SiteLayout

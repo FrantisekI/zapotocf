@@ -45,7 +45,8 @@
 		"title": "Computational Mathematics",
 		"description": "Czech lecture notes on computational mathematics.",
 		"language": "Czech",
-		"kind": "notes"
+		"kind": "notes",
+		"published": false
 	},
 	{
 		"school": "tcd",

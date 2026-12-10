@@ -81,7 +81,7 @@ def main():
 		if not shutil.which(tool):
 			raise SystemExit(f'{tool} is required to build school PDFs')
 	for course in COURSES:
-		if course['kind'] == 'notes':
+		if course['kind'] == 'notes' and course.get('published', True):
 			build_course(course)
 
 

@@ -65,5 +65,29 @@
 		"kind": "anki",
 		"deckFile": "Autogramy26.apkg",
 		"exportFile": "Autogramy26.txt"
+	},
+	{
+		"school": "tcd",
+		"slug": "fuzzy-logic",
+		"title": "Fuzzy Logic",
+		"description": "English lecture notes on fuzzy sets and fuzzy control.",
+		"language": "English",
+		"kind": "notes"
+	},
+	{
+		"school": "tcd",
+		"slug": "signals-and-systems",
+		"title": "Signals and Systems",
+		"description": "English lecture notes on signals and systems.",
+		"language": "English",
+		"kind": "notes"
+	},
+	{
+		"school": "tcd",
+		"slug": "information-management",
+		"title": "Information Management",
+		"description": "English lecture notes on information management, UML and XML.",
+		"language": "English",
+		"kind": "notes"
 	}
 ]

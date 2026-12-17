@@ -108,13 +108,13 @@ for note in sorted(source.glob('l[0-9]*.md')):
 		content,
 	)
 	content = re.sub(
-		r'\]\((?:\.\.?/)*(image[^/)\s]+)\)',
+		r'\]\((?:\.\.?/)*(?:images/)?(image[^/)\s]+)\)',
 		r'](../\1)',
 		content,
 	)
 	(DEST / note.name).write_text(content)
 
-for image in source.glob('image*'):
+for image in [*source.glob('image*'), *(source / 'images').glob('image*')]:
 	if image.is_file() and image.suffix.lower() in {'.png', '.jpg', '.jpeg', '.svg', '.gif', '.webp'}:
 		shutil.copy2(image, PUBLIC_IMAGES / image.name)
 

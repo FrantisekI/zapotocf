@@ -19,6 +19,10 @@ changes.
   images under `public/school/tcd/electronics-a-info-tech/`. Do not publish
   teacher materials or other files that are not already approved for this
   public site.
+- Every TCD course is published under `/school/tcd/<slug>/`. Current TCD
+  slugs: `electronics-a-info-tech`, `computational-mathematics` (hidden with
+  `published: false`), `microprocessor-systems`, `fuzzy-logic`,
+  `signals-and-systems`, `information-management`. Keep slugs stable.
 - MFF course definitions live in `src/data/school-courses.json`; note sources
   live under `src/content/school/mff/<slug>/`. Keep each slug stable. Anki
   deck source and text export are published under
@@ -35,6 +39,22 @@ changes.
 - The site is statically built; do not assume a server or database is present
   at runtime. Download endpoints run during the build and produce static files.
 - Use English route names such as `/career/` and `/hobbies/` for new pages.
+
+## Automatic note sync
+
+- `FrantisekI/MFF_IPP_od2024` (branch `master`) has
+  `.github/workflows/publish-study-notes.yml`. On pushes touching `*.md`,
+  `image*` or `school-publishing.json` it runs
+  `scripts/sync-school-notes.py --manifest` and pushes
+  "Update published study notes" to this repo's `main`. That push triggers the
+  PDF workflow and the Vercel deploy. It uses the `WEBSITE_SYNC_TOKEN` secret.
+- Only courses listed in the private repo's `school-publishing.json` are
+  synced. A new private folder is **not** published until it is added there
+  and to `src/data/school-courses.json`; use `scripts/add-school-course.py`
+  or edit both by hand. Before finishing sync work, pull both repos
+  (`git pull --ff-only`), since the bot commits to `main` here.
+- Only `l[0-9]*.md` and `image*` files are copied (images may be in an
+  `images/` subfolder). Exam notes, cheat sheets and PDFs stay private.
 
 ## Where things live
 

@@ -20,6 +20,13 @@ files and `image*` assets, so run it with the correct source folder and slug.
 | `tcd/comp_math` | `computational-mathematics` | `python3 scripts/sync-school-notes.py /path/to/tcd/comp_math --school tcd --slug computational-mathematics` |
 | `tcd/micropr_sys` | `microprocessor-systems` | `python3 scripts/sync-school-notes.py /path/to/tcd/micropr_sys --school tcd --slug microprocessor-systems` |
 | `tcd/electronics_a_info_tech` | `electronics-a-info-tech` | `python3 scripts/sync-school-notes.py /path/to/electronics_a_info_tech --school tcd --slug electronics-a-info-tech` |
+| `tcd/fuzzy_logic` | `fuzzy-logic` | `python3 scripts/sync-school-notes.py /path/to/tcd/fuzzy_logic --school tcd --slug fuzzy-logic` |
+| `tcd/signals_and_systems` | `signals-and-systems` | `python3 scripts/sync-school-notes.py /path/to/tcd/signals_and_systems --school tcd --slug signals-and-systems` |
+| `tcd/information_management/notes_in_lecture` | `information-management` | `python3 scripts/sync-school-notes.py /path/to/tcd/information_management/notes_in_lecture --school tcd --slug information-management` |
+
+Only `l[0-9]*.md` files are published. Images must be named `image*` and sit
+next to the lectures or in an `images/` subfolder of the source. Other files
+(exam notes, cheat sheets, PDFs, `teacher_notes/`) are never copied.
 
 The existing source filenames determine lecture URLs. Keep them when updating
 notes. To add a course, run this from the website checkout:

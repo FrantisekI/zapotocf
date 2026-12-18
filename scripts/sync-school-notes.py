@@ -57,7 +57,20 @@ parser.add_argument('--school', help='URL grouping, for example tcd or mff')
 parser.add_argument('--slug', help='stable URL slug for this course')
 parser.add_argument('--manifest', type=Path, help='sync every course listed in a publishing manifest')
 parser.add_argument('--source-root', type=Path, help='private repository root used with --manifest')
+parser.add_argument('--note', action='append', default=[], metavar='SOURCE=lNN.md[=TITLE]',
+	help='publish SOURCE (a Markdown file in the course directory) as lNN.md, optionally with a page title; repeatable')
 args = parser.parse_args()
+
+
+def parse_notes(pairs):
+	notes = {}
+	for pair in pairs:
+		name, _, rest = pair.partition('=')
+		target, _, title = rest.partition('=')
+		if not re.fullmatch(r'[\w.-]+\.md', name) or not re.fullmatch(r'l\d+\.md', target):
+			raise SystemExit(f'Invalid --note {pair!r}; expected SOURCE.md=lNN.md[=TITLE]')
+		notes[target] = (name, title)
+	return notes
 
 if args.manifest:
 	if args.source or args.school or args.slug or not args.source_root:
@@ -74,9 +87,14 @@ if args.manifest:
 			source.relative_to(source_root)
 		except ValueError:
 			raise SystemExit(f'Publishing source must stay inside {source_root}: {course["source"]}')
+		notes = course.get('notes', {})
+		if not isinstance(notes, dict) or not all(isinstance(k, str) and isinstance(v, dict) and isinstance(v.get('source'), str)
+				and isinstance(v.get('title', ''), str) for k, v in notes.items()):
+			raise SystemExit(f'"notes" must map lNN.md to {{"source", "title"}}: {course["source"]}')
 		subprocess.run([
 			sys.executable, str(Path(__file__).resolve()), str(source),
 			'--school', course['school'], '--slug', course['slug'],
+			*(f'--note={v["source"]}={target}={v.get("title", "")}' for target, v in notes.items()),
 		], check=True, cwd=ROOT)
 	parser.exit()
 
@@ -86,7 +104,10 @@ if not args.source or not args.school or not args.slug or args.source_root:
 source = args.source.resolve()
 if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', args.school) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', args.slug):
 	raise SystemExit('School and course slug must use lowercase letters, digits, and hyphens')
-if not source.is_dir() or not list(source.glob('l[0-9]*.md')):
+extra_notes = parse_notes(args.note)
+if any(not (source / name).is_file() for name, _ in extra_notes.values()):
+	raise SystemExit(f'--note sources must be Markdown files directly inside {source}')
+if not source.is_dir() or not (extra_notes or list(source.glob('l[0-9]*.md'))):
 	raise SystemExit(f'No lecture Markdown files found in {source}')
 
 DEST = ROOT / f'src/content/school/{args.school}/{args.slug}'
@@ -99,7 +120,10 @@ for old in PUBLIC_IMAGES.glob('image*'):
 	if old.is_file():
 		old.unlink()
 
-for note in sorted(source.glob('l[0-9]*.md')):
+lectures = {} if extra_notes else {note.name: (note, '') for note in source.glob('l[0-9]*.md')}
+lectures.update({target: (source / name, title) for target, (name, title) in extra_notes.items()})
+referenced_images = set()
+for name, (note, title) in sorted(lectures.items()):
 	content = normalize_display_math(note.read_text())
 	content = re.sub(r'\[[^\]]*\]\(teacher_notes/[^)]*\)', '', content)
 	content = re.sub(
@@ -112,10 +136,13 @@ for note in sorted(source.glob('l[0-9]*.md')):
 		r'](../\1)',
 		content,
 	)
-	(DEST / note.name).write_text(content)
+	referenced_images.update(re.findall(r'\]\(\.\./(image[^/)\s]+)\)', content))
+	if title:
+		content = f'---\ntitle: {json.dumps(title, ensure_ascii=False)}\n---\n\n{content}'
+	(DEST / name).write_text(content)
 
 for image in [*source.glob('image*'), *(source / 'images').glob('image*')]:
-	if image.is_file() and image.suffix.lower() in {'.png', '.jpg', '.jpeg', '.svg', '.gif', '.webp'}:
+	if image.is_file() and image.name in referenced_images and image.suffix.lower() in {'.png', '.jpg', '.jpeg', '.svg', '.gif', '.webp'}:
 		shutil.copy2(image, PUBLIC_IMAGES / image.name)
 
 print(f'Synced {len(list(DEST.glob("l[0-9]*.md")))} notes and {len(list(PUBLIC_IMAGES.glob("image*")))} images to {DEST.relative_to(ROOT)}.')

@@ -53,8 +53,15 @@ changes.
   and to `src/data/school-courses.json`; use `scripts/add-school-course.py`
   or edit both by hand. Before finishing sync work, pull both repos
   (`git pull --ff-only`), since the bot commits to `main` here.
-- Only `l[0-9]*.md` and `image*` files are copied (images may be in an
-  `images/` subfolder). Exam notes, cheat sheets and PDFs stay private.
+- Only `l[0-9]*.md` and the `image*` files they reference are copied (images
+  may be in an `images/` subfolder). Exam notes, cheat sheets, PDFs and
+  unreferenced images stay private.
+- To publish a Markdown file that is not named `lNN.md`, add a `notes` map to
+  its `school-publishing.json` entry, for example
+  `"notes": {"l01.md": {"source": "notes_before_exam.md", "title": "Notes before the exam"}}`.
+  The title becomes frontmatter, which the pages, exports and PDFs use.
+- Both sync workflows `git pull --rebase` before pushing so concurrent bot
+  commits to `main` do not fail.
 
 ## Where things live
 

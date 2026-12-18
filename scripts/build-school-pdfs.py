@@ -16,7 +16,21 @@ def natural_key(path: Path):
 	return tuple((0, int(part)) if part.isdigit() else (1, part.lower()) for part in re.split(r'(\d+)', path.stem))
 
 
-def lecture_title(path: Path) -> str:
+FRONTMATTER = re.compile(r'\A---\n(.*?)\n---\n+', re.DOTALL)
+
+
+def split_frontmatter(markdown: str):
+	"""Return (title or None, body) for notes with an optional `title:` header."""
+	match = FRONTMATTER.match(markdown)
+	if not match:
+		return None, markdown
+	title = re.search(r'^title:\s*(.+)$', match[1], re.MULTILINE)
+	return (json.loads(title[1]) if title else None), markdown[match.end():]
+
+
+def lecture_title(path: Path, title: str | None = None) -> str:
+	if title:
+		return title
 	number = re.match(r'l(\d+)', path.stem, re.IGNORECASE)
 	return f'Lecture {int(number[1])}' if number else path.stem.upper()
 
@@ -62,12 +76,12 @@ def build_course(course):
 		root = Path(temporary)
 		for lecture in lectures:
 			slug = lecture.stem
-			markdown = lecture.read_text()
+			title, markdown = split_frontmatter(lecture.read_text())
 			lecture_directory = root / slug
 			lecture_directory.mkdir()
 			path = stage_markdown(markdown, lecture_directory, image_directory)
-			render_pdf(path, output_directory / f'{slug}.pdf', lecture_title(lecture))
-			combined_parts.append(f'\\newpage\n\n# {lecture_title(lecture)}\n\n{markdown}')
+			render_pdf(path, output_directory / f'{slug}.pdf', lecture_title(lecture, title))
+			combined_parts.append(f'\\newpage\n\n# {lecture_title(lecture, title)}\n\n{markdown}')
 
 		course_directory = root / 'course'
 		course_directory.mkdir()

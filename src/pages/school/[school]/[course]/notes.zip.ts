@@ -33,7 +33,7 @@ export async function GET({ props }) {
 	return new Response(zip, {
 		headers: {
 			'Content-Type': 'application/zip',
-		'Content-Disposition': `attachment; filename="${props.course.slug}-notes.zip"`,
+			'Content-Disposition': `attachment; filename="${props.course.slug}-notes.zip"`,
 		},
 	});
 }

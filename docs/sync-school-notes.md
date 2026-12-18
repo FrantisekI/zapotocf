@@ -22,7 +22,7 @@ files and `image*` assets, so run it with the correct source folder and slug.
 | `tcd/electronics_a_info_tech` | `electronics-a-info-tech` | `python3 scripts/sync-school-notes.py /path/to/electronics_a_info_tech --school tcd --slug electronics-a-info-tech` |
 | `tcd/fuzzy_logic` | `fuzzy-logic` | `python3 scripts/sync-school-notes.py /path/to/tcd/fuzzy_logic --school tcd --slug fuzzy-logic` |
 | `tcd/signals_and_systems` | `signals-and-systems` | `python3 scripts/sync-school-notes.py /path/to/tcd/signals_and_systems --school tcd --slug signals-and-systems` |
-| `tcd/information_management/notes_in_lecture` | `information-management` | `python3 scripts/sync-school-notes.py /path/to/tcd/information_management/notes_in_lecture --school tcd --slug information-management` |
+| `tcd/information_management` | `information-management` | `python3 scripts/sync-school-notes.py /path/to/tcd/information_management --school tcd --slug information-management --note notes_before_exam.md=l01.md="Notes before the exam"` |
 
 Only `l[0-9]*.md` files are published. Images must be named `image*` and sit
 next to the lectures or in an `images/` subfolder of the source. Other files

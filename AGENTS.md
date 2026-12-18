@@ -84,6 +84,11 @@ changes.
   leave imported note content in its labelled source language.
 - Keep dependencies pinned through `package-lock.json`; use `npm ci` for a
   clean install.
+- Run `npm test` (build plus `tests/math-rendering.test.mjs`, which fails on
+  any KaTeX error in a lecture). After dependency upgrades delete `.astro/`
+  first; stale content cache can mask rendering changes.
+- Markdown exports use `SITE` from `astro.config.mjs` (`PUBLIC_SITE_URL`, else
+  Vercel's production domain) for absolute image URLs; do not hardcode a host.
 - Run `npm run build` for a focused site-wide check. For export changes, also
   inspect the generated Markdown, validate generated ZIPs with `unzip -t`, and
   validate generated PDFs with `pdfinfo` or another PDF reader.

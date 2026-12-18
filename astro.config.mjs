@@ -4,8 +4,10 @@ import sitemap from '@astrojs/sitemap';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
+// Vercel's production domain is stable; VERCEL_URL is a per-deployment hostname.
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
 const site = process.env.PUBLIC_SITE_URL ??
-	(process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://www.ms.mff.cuni.cz');
+	(vercelHost ? `https://${vercelHost}` : 'https://www.ms.mff.cuni.cz');
 const base = (process.env.PUBLIC_BASE_PATH ?? (process.env.VERCEL ? '' : '/~zapotocf')).replace(/\/$/, '');
 
 function schoolImagePaths() {

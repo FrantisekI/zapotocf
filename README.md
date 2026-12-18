@@ -79,8 +79,8 @@ retain their source language and are labelled as such.
 Each notes course page offers every lecture online, as plain Markdown, as a
 ZIP containing Markdown and referenced images, or as a PDF. Course-wide
 Markdown, ZIP, and PDF exports are available too. ZIP image links are relative
-to the included `images/` directory. Plain Markdown links to stable
-`zapotocf.vercel.app` image URLs.
+to the included `images/` directory. Plain Markdown links to absolute image URLs on the site's canonical host
+(`PUBLIC_SITE_URL`, else Vercel's production domain).
 
 Export routes are generated at build time, so updates require a rebuild and
 redeploy. There is no browser upload backend. The PDF workflow uses Pandoc

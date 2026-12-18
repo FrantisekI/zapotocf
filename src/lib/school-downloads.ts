@@ -1,7 +1,7 @@
 const imageReference = () => /(\]\()(?:\.\.\/|https?:\/\/[^\s)]*\/)(image[\w.-]*\.(?:png|jpe?g|gif|webp|svg))(\))/gi;
 
 export function markdownForDownload(markdown: string, coursePath: string) {
-	const courseImages = `https://zapotocf.vercel.app/school/${coursePath}/`;
+	const courseImages = new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}/school/${coursePath}/`, import.meta.env.SITE).href;
 	return markdown.replace(
 		imageReference(),
 		(_match, opening, image, closing) => `${opening}${courseImages}${image}${closing}`,

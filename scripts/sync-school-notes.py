@@ -26,7 +26,7 @@ def normalize_display_math(markdown):
 			continue
 
 		match = re.match(r'^(\s*(?:>\s*)*)\$\$(.*)$', lines[i])
-		if not match or not match.group(2):
+		if not match:
 			result.append(lines[i])
 			i += 1
 			continue
@@ -37,12 +37,17 @@ def normalize_display_math(markdown):
 			i += 1
 			continue
 
-		body = [body]
+		body = [body] if body else []
 		end = next((j for j in range(i + 1, len(lines))
 			if lines[j].removeprefix(prefix).rstrip().endswith('$$')), None)
 		if end is None:
 			result.extend(lines[i:])
 			break
+		if not body and lines[end].removeprefix(prefix).strip() == '$$':
+			# A bare `$$` ... `$$` block is already valid display math.
+			result.extend(lines[i:end + 1])
+			i = end + 1
+			continue
 		body.extend(line.removeprefix(prefix) for line in lines[i + 1:end])
 		body.append(lines[end].removeprefix(prefix).rstrip()[:-2])
 

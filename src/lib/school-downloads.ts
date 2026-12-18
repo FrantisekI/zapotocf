@@ -1,6 +1,6 @@
 const imageReference = () => /(\]\()(?:\.\.\/|https?:\/\/[^\s)]*\/)(image[\w.-]*\.(?:png|jpe?g|gif|webp|svg))(\))/gi;
 
-export function markdownForDownload(markdown: string, coursePath = 'tcd/electronics-a-info-tech') {
+export function markdownForDownload(markdown: string, coursePath: string) {
 	const courseImages = `https://zapotocf.vercel.app/school/${coursePath}/`;
 	return markdown.replace(
 		imageReference(),

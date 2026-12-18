@@ -1,47 +1,41 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import SiteLayout from '../../../../layouts/SiteLayout.astro';
 import NoteContents from '../../../../components/NoteContents.astro';
-import { schoolNoteRoutes } from '../../../../lib/school-course-routes';
+import { getCourseLessons, lessonSlug, lessonTitle, schoolName, schoolNoteRoutes } from '../../../../lib/school-course-routes';
 import copyTex from 'katex/contrib/copy-tex?url';
 
 export async function getStaticPaths() {
-	const lessons = await getCollection('school');
-	return schoolNoteRoutes.flatMap((course) => {
-		const courseLessons = lessons
-			.filter((lesson) => lesson.id.startsWith(`${course.school}/${course.slug}/`))
-			.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
-		return courseLessons.map((lesson, index) => ({
-			params: { school: course.school, course: course.slug, lesson: lesson.id.split('/').at(-1) },
-			props: { course, lesson, previous: courseLessons[index - 1], next: courseLessons[index + 1] },
-		}));
-	});
+	const courses = await Promise.all(schoolNoteRoutes.map(async (course) => ({ course, lessons: await getCourseLessons(course) })));
+	return courses.flatMap(({ course, lessons }) => lessons.map((lesson, index) => ({
+		params: { school: course.school, course: course.slug, lesson: lessonSlug(lesson) },
+		props: { course, lesson, previous: lessons[index - 1], next: lessons[index + 1] },
+	})));
 }
 
 const { course, lesson, previous, next } = Astro.props;
 const { Content, headings } = await render(lesson);
 const coursePath = `${course.school}/${course.slug}`;
-const lessonSlug = lesson.id.split('/').at(-1);
-const lessonTitle = lesson.data.title ?? `Lecture ${Number(lessonSlug.match(/^l(\d+)/i)?.[1])}`;
+const slug = lessonSlug(lesson);
+const title = lessonTitle(lesson);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const schoolName = course.school === 'mff' ? 'Charles University' : 'Trinity College Dublin';
 ---
 
-<SiteLayout title={`${lessonTitle} — ${course.title}`} description={`${course.language} lecture notes for ${course.title}.`} math>
+<SiteLayout title={`${title} — ${course.title}`} description={`${course.language} lecture notes for ${course.title}.`} math>
 	<article class="wrap note-page">
-		<p><a href={`${base}/school/`}>School notes</a> / <a href={`${base}/school/${course.school}/`}>{schoolName}</a> / <a href={`${base}/school/${coursePath}/`}>{course.title}</a></p>
+		<p><a href={`${base}/school/`}>School notes</a> / <a href={`${base}/school/${course.school}/`}>{schoolName(course)}</a> / <a href={`${base}/school/${coursePath}/`}>{course.title}</a></p>
 		<span class="eyebrow">{course.language} notes</span>
-		<h1>{lessonTitle}</h1>
-		<p><a href={`${base}/school/${coursePath}/${lessonSlug}.md`} download>Download Markdown</a> · <a href={`${base}/school/${coursePath}/${lessonSlug}.pdf`} download>Download PDF</a></p>
+		<h1>{title}</h1>
+		<p><a href={`${base}/school/${coursePath}/${slug}.md`} download>Download Markdown</a> · <a href={`${base}/school/${coursePath}/${slug}.pdf`} download>Download PDF</a></p>
 		<nav class="note-nav" aria-label="Course lectures">
-			{previous && <a href={`${base}/school/${coursePath}/${previous.id.split('/').at(-1)}/`}>← Previous lecture</a>}
-			{next && <a href={`${base}/school/${coursePath}/${next.id.split('/').at(-1)}/`}>Next lecture →</a>}
+			{previous && <a href={`${base}/school/${coursePath}/${lessonSlug(previous)}/`}>← Previous lecture</a>}
+			{next && <a href={`${base}/school/${coursePath}/${lessonSlug(next)}/`}>Next lecture →</a>}
 		</nav>
 		<NoteContents headings={headings} />
 		<div class="note-content"><Content /></div>
 		<nav class="note-nav note-nav--bottom" aria-label="Course lectures">
-			{previous && <a href={`${base}/school/${coursePath}/${previous.id.split('/').at(-1)}/`}>← Previous lecture</a>}
-			{next && <a href={`${base}/school/${coursePath}/${next.id.split('/').at(-1)}/`}>Next lecture →</a>}
+			{previous && <a href={`${base}/school/${coursePath}/${lessonSlug(previous)}/`}>← Previous lecture</a>}
+			{next && <a href={`${base}/school/${coursePath}/${lessonSlug(next)}/`}>Next lecture →</a>}
 		</nav>
 	</article>
 </SiteLayout>

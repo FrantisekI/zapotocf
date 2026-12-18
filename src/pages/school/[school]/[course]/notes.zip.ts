@@ -1,8 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { getCollection } from 'astro:content';
 import { createZip, imagesIn, markdownForZip } from '../../../../lib/school-downloads';
-import { schoolNoteRoutes } from '../../../../lib/school-course-routes';
+import { getCourseLessons, lessonTitle, schoolNoteRoutes } from '../../../../lib/school-course-routes';
 
 export async function getStaticPaths() {
 	return schoolNoteRoutes.map((course) => ({
@@ -12,12 +11,9 @@ export async function getStaticPaths() {
 }
 
 export async function GET({ props }) {
-	const lessons = (await getCollection('school'))
-		.filter((lesson) => lesson.id.startsWith(`${props.course.school}/${props.course.slug}/`))
-		.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+	const lessons = await getCourseLessons(props.course);
 	const markdown = lessons.map((lesson) => {
-		const slug = lesson.id.split('/').at(-1);
-		const title = lesson.data.title ?? `Lecture ${Number(slug.match(/^l(\d+)/i)?.[1])}`;
+		const title = lessonTitle(lesson);
 		return `## ${title}\n\n${markdownForZip(lesson.body).trim()}`;
 	}).join('\n\n---\n\n');
 	const imageNames = [...new Set(lessons.flatMap((lesson) => imagesIn(lesson.body)))];

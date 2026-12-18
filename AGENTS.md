@@ -21,7 +21,7 @@ changes.
   public site.
 - Every TCD course is published under `/school/tcd/<slug>/`. Current TCD
   slugs: `electronics-a-info-tech`, `computational-mathematics` (hidden with
-  `published: false`), `microprocessor-systems`, `fuzzy-logic`,
+  `published: false`: the sync skips it, so no notes or images are in this repo; remove the flag and re-run the sync to publish it), `microprocessor-systems`, `fuzzy-logic`,
   `signals-and-systems`, `information-management`. Keep slugs stable.
 - MFF course definitions live in `src/data/school-courses.json`; note sources
   live under `src/content/school/mff/<slug>/`. Keep each slug stable. Anki
@@ -60,6 +60,9 @@ changes.
   its `school-publishing.json` entry, for example
   `"notes": {"l01.md": {"source": "notes_before_exam.md", "title": "Notes before the exam"}}`.
   The title becomes frontmatter, which the pages, exports and PDFs use.
+- All note routes are the generic `src/pages/school/[school]/[course]/`
+  files; there are no per-course page folders. Shared lookups (lessons,
+  titles, school name) live in `src/lib/school-course-routes.ts`.
 - Both sync workflows `git pull --rebase` before pushing so concurrent bot
   commits to `main` do not fail.
 

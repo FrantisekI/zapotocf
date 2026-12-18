@@ -110,6 +110,11 @@ if any(not (source / name).is_file() for name, _ in extra_notes.values()):
 if not source.is_dir() or not (extra_notes or list(source.glob('l[0-9]*.md'))):
 	raise SystemExit(f'No lecture Markdown files found in {source}')
 
+manifest_courses = json.loads((ROOT / 'src/data/school-courses.json').read_text())
+if any(c['school'] == args.school and c['slug'] == args.slug and c.get('published') is False for c in manifest_courses):
+	print(f'Skipping {args.school}/{args.slug}: marked "published": false in src/data/school-courses.json.')
+	raise SystemExit(0)
+
 DEST = ROOT / f'src/content/school/{args.school}/{args.slug}'
 PUBLIC_IMAGES = ROOT / f'public/school/{args.school}/{args.slug}'
 DEST.mkdir(parents=True, exist_ok=True)

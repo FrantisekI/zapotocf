@@ -1,35 +1,23 @@
 ---
-import { getCollection } from 'astro:content';
-import { schoolCourseRoutes } from '../../../../lib/school-course-routes';
+import { getCourseLessons, lessonSlug, lessonTitle, schoolCourseRoutes, schoolName } from '../../../../lib/school-course-routes';
 import SiteLayout from '../../../../layouts/SiteLayout.astro';
 
 export async function getStaticPaths() {
-	const notes = await getCollection('school');
-	return schoolCourseRoutes.map((course) => ({
+	return Promise.all(schoolCourseRoutes.map(async (course) => ({
 		params: { school: course.school, course: course.slug },
-		props: {
-			course,
-			lessons: course.kind === 'notes'
-				? notes
-					.filter((lesson) => lesson.id.startsWith(`${course.school}/${course.slug}/`))
-					.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }))
-				: [],
-		},
-	}));
+		props: { course, lessons: course.kind === 'notes' ? await getCourseLessons(course) : [] },
+	})));
 }
 
 const { course, lessons } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const coursePath = `school/${course.school}/${course.slug}`;
-const schoolName = course.school === 'mff' ? 'Charles University' : 'Trinity College Dublin';
-const lessonSlug = (lesson) => lesson.id.split('/').at(-1);
-const lessonTitle = (lesson) => lesson.data.title ?? `Lecture ${Number(lessonSlug(lesson).match(/^l(\d+)/i)?.[1])}`;
 ---
 
 <SiteLayout title={`${course.title} — study materials`} description={course.description}>
 	<div class="wrap">
 		<header class="page-hero">
-			<p><a href={`${base}/school/${course.school}/`}>{schoolName}</a></p>
+			<p><a href={`${base}/school/${course.school}/`}>{schoolName(course)}</a></p>
 			<span class="eyebrow">{course.language} study materials</span>
 			<h1>{course.title}</h1>
 			<p class="section-lead">{course.description}</p>

@@ -29,7 +29,6 @@ Build the static site with `npm run build`; preview the result with
 | `/school/tcd/` | Trinity College Dublin subjects |
 | `/school/tcd/electronics-a-info-tech/` | Electronics course and downloads |
 | `/school/tcd/electronics-a-info-tech/lNN/` | Individual TCD lecture notes |
-| `/school/tcd/computational-mathematics/` | Computational mathematics notes and downloads |
 | `/school/tcd/microprocessor-systems/` | Microprocessor systems notes and downloads |
 | `/school/tcd/fuzzy-logic/` | Fuzzy logic notes and downloads |
 | `/school/tcd/signals-and-systems/` | Signals and systems notes and downloads |

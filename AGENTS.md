@@ -84,6 +84,9 @@ changes.
   leave imported note content in its labelled source language.
 - Keep dependencies pinned through `package-lock.json`; use `npm ci` for a
   clean install.
+- `scripts/validate-school-courses.mjs` validates `src/data/school-courses.json`
+  (fields, kinds, unique slugs, existing lectures and Anki files). It runs
+  before every build, so keep it in sync when adding manifest fields.
 - Run `npm test` (build plus `tests/math-rendering.test.mjs`, which fails on
   any KaTeX error in a lecture). After dependency upgrades delete `.astro/`
   first; stale content cache can mask rendering changes.
